@@ -1,0 +1,1951 @@
+
+SKEE3223_GroupAssignment_G1_kosong.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   0000010c  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         00000a64  0800010c  0800010c  0000110c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000028  08000b70  08000b70  00001b70  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .ARM.extab    00000000  08000b98  08000b98  0000200c  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000008  08000b98  08000b98  00001b98  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  5 .preinit_array 00000000  08000ba0  08000ba0  0000200c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  08000ba0  08000ba0  00001ba0  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  08000ba4  08000ba4  00001ba4  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         0000000c  20000000  08000ba8  00002000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          000000a0  2000000c  08000bb4  0000200c  2**2
+                  ALLOC
+ 10 ._user_heap_stack 00000604  200000ac  08000bb4  000020ac  2**0
+                  ALLOC
+ 11 .ARM.attributes 00000029  00000000  00000000  0000200c  2**0
+                  CONTENTS, READONLY
+ 12 .debug_info   00001080  00000000  00000000  00002035  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 13 .debug_abbrev 000004b0  00000000  00000000  000030b5  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_aranges 00000138  00000000  00000000  00003568  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_rnglists 000000e9  00000000  00000000  000036a0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_macro  000159da  00000000  00000000  00003789  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_line   00001cd1  00000000  00000000  00019163  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_str    0007e51b  00000000  00000000  0001ae34  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .comment      00000043  00000000  00000000  0009934f  2**0
+                  CONTENTS, READONLY
+ 20 .debug_frame  0000039c  00000000  00000000  00099394  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .debug_line_str 0000007a  00000000  00000000  00099730  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+0800010c <__do_global_dtors_aux>:
+ 800010c:	b510      	push	{r4, lr}
+ 800010e:	4c05      	ldr	r4, [pc, #20]	@ (8000124 <__do_global_dtors_aux+0x18>)
+ 8000110:	7823      	ldrb	r3, [r4, #0]
+ 8000112:	b933      	cbnz	r3, 8000122 <__do_global_dtors_aux+0x16>
+ 8000114:	4b04      	ldr	r3, [pc, #16]	@ (8000128 <__do_global_dtors_aux+0x1c>)
+ 8000116:	b113      	cbz	r3, 800011e <__do_global_dtors_aux+0x12>
+ 8000118:	4804      	ldr	r0, [pc, #16]	@ (800012c <__do_global_dtors_aux+0x20>)
+ 800011a:	f3af 8000 	nop.w
+ 800011e:	2301      	movs	r3, #1
+ 8000120:	7023      	strb	r3, [r4, #0]
+ 8000122:	bd10      	pop	{r4, pc}
+ 8000124:	2000000c 	.word	0x2000000c
+ 8000128:	00000000 	.word	0x00000000
+ 800012c:	08000b58 	.word	0x08000b58
+
+08000130 <frame_dummy>:
+ 8000130:	b508      	push	{r3, lr}
+ 8000132:	4b03      	ldr	r3, [pc, #12]	@ (8000140 <frame_dummy+0x10>)
+ 8000134:	b11b      	cbz	r3, 800013e <frame_dummy+0xe>
+ 8000136:	4903      	ldr	r1, [pc, #12]	@ (8000144 <frame_dummy+0x14>)
+ 8000138:	4803      	ldr	r0, [pc, #12]	@ (8000148 <frame_dummy+0x18>)
+ 800013a:	f3af 8000 	nop.w
+ 800013e:	bd08      	pop	{r3, pc}
+ 8000140:	00000000 	.word	0x00000000
+ 8000144:	20000010 	.word	0x20000010
+ 8000148:	08000b58 	.word	0x08000b58
+
+0800014c <strlen>:
+ 800014c:	4603      	mov	r3, r0
+ 800014e:	f813 2b01 	ldrb.w	r2, [r3], #1
+ 8000152:	2a00      	cmp	r2, #0
+ 8000154:	d1fb      	bne.n	800014e <strlen+0x2>
+ 8000156:	1a18      	subs	r0, r3, r0
+ 8000158:	3801      	subs	r0, #1
+ 800015a:	4770      	bx	lr
+
+0800015c <SysTick_Handler>:
+#include "stm32f1xx_hal.h"
+#include "string.h"
+
+volatile uint32_t ms;
+void SysTick_Handler() {ms++;}
+ 800015c:	b480      	push	{r7}
+ 800015e:	af00      	add	r7, sp, #0
+ 8000160:	4b04      	ldr	r3, [pc, #16]	@ (8000174 <SysTick_Handler+0x18>)
+ 8000162:	681b      	ldr	r3, [r3, #0]
+ 8000164:	3301      	adds	r3, #1
+ 8000166:	4a03      	ldr	r2, [pc, #12]	@ (8000174 <SysTick_Handler+0x18>)
+ 8000168:	6013      	str	r3, [r2, #0]
+ 800016a:	bf00      	nop
+ 800016c:	46bd      	mov	sp, r7
+ 800016e:	bc80      	pop	{r7}
+ 8000170:	4770      	bx	lr
+ 8000172:	bf00      	nop
+ 8000174:	20000028 	.word	0x20000028
+
+08000178 <LYJ_GetTick>:
+uint32_t LYJ_GetTick(void) {return ms;}
+ 8000178:	b480      	push	{r7}
+ 800017a:	af00      	add	r7, sp, #0
+ 800017c:	4b02      	ldr	r3, [pc, #8]	@ (8000188 <LYJ_GetTick+0x10>)
+ 800017e:	681b      	ldr	r3, [r3, #0]
+ 8000180:	4618      	mov	r0, r3
+ 8000182:	46bd      	mov	sp, r7
+ 8000184:	bc80      	pop	{r7}
+ 8000186:	4770      	bx	lr
+ 8000188:	20000028 	.word	0x20000028
+
+0800018c <LYJ_FC51_Sensor_Init>:
+void LYJ_FC51_Sensor_Init(
+		LYJ_FC51_TypeDef *outerSensor,
+		LYJ_FC51_TypeDef *innerSensor,
+		LYJ_FC51_TypeDef *exitSensor
+		)
+{
+ 800018c:	b480      	push	{r7}
+ 800018e:	b085      	sub	sp, #20
+ 8000190:	af00      	add	r7, sp, #0
+ 8000192:	60f8      	str	r0, [r7, #12]
+ 8000194:	60b9      	str	r1, [r7, #8]
+ 8000196:	607a      	str	r2, [r7, #4]
+	outerSensor->GPIOx 			= GPIOB;
+ 8000198:	68fb      	ldr	r3, [r7, #12]
+ 800019a:	4a15      	ldr	r2, [pc, #84]	@ (80001f0 <LYJ_FC51_Sensor_Init+0x64>)
+ 800019c:	601a      	str	r2, [r3, #0]
+	outerSensor->GPIO_PIN_x 	= GPIO_PIN_12;
+ 800019e:	68fb      	ldr	r3, [r7, #12]
+ 80001a0:	f44f 5280 	mov.w	r2, #4096	@ 0x1000
+ 80001a4:	809a      	strh	r2, [r3, #4]
+	outerSensor->IsTriggered	= LYJ_SENSOR_NOT_TRIGGERED;
+ 80001a6:	68fb      	ldr	r3, [r7, #12]
+ 80001a8:	2200      	movs	r2, #0
+ 80001aa:	719a      	strb	r2, [r3, #6]
+	outerSensor->LastTriggered	= 0;
+ 80001ac:	68fb      	ldr	r3, [r7, #12]
+ 80001ae:	2200      	movs	r2, #0
+ 80001b0:	609a      	str	r2, [r3, #8]
+
+	innerSensor->GPIOx 			= GPIOB;
+ 80001b2:	68bb      	ldr	r3, [r7, #8]
+ 80001b4:	4a0e      	ldr	r2, [pc, #56]	@ (80001f0 <LYJ_FC51_Sensor_Init+0x64>)
+ 80001b6:	601a      	str	r2, [r3, #0]
+	innerSensor->GPIO_PIN_x 	= GPIO_PIN_13;
+ 80001b8:	68bb      	ldr	r3, [r7, #8]
+ 80001ba:	f44f 5200 	mov.w	r2, #8192	@ 0x2000
+ 80001be:	809a      	strh	r2, [r3, #4]
+	innerSensor->IsTriggered	= LYJ_SENSOR_NOT_TRIGGERED;
+ 80001c0:	68bb      	ldr	r3, [r7, #8]
+ 80001c2:	2200      	movs	r2, #0
+ 80001c4:	719a      	strb	r2, [r3, #6]
+	innerSensor->LastTriggered	= 0;
+ 80001c6:	68bb      	ldr	r3, [r7, #8]
+ 80001c8:	2200      	movs	r2, #0
+ 80001ca:	609a      	str	r2, [r3, #8]
+
+	exitSensor->GPIOx 			= GPIOB;
+ 80001cc:	687b      	ldr	r3, [r7, #4]
+ 80001ce:	4a08      	ldr	r2, [pc, #32]	@ (80001f0 <LYJ_FC51_Sensor_Init+0x64>)
+ 80001d0:	601a      	str	r2, [r3, #0]
+	exitSensor->GPIO_PIN_x 		= GPIO_PIN_14;
+ 80001d2:	687b      	ldr	r3, [r7, #4]
+ 80001d4:	f44f 4280 	mov.w	r2, #16384	@ 0x4000
+ 80001d8:	809a      	strh	r2, [r3, #4]
+	exitSensor->IsTriggered		= LYJ_SENSOR_NOT_TRIGGERED;
+ 80001da:	687b      	ldr	r3, [r7, #4]
+ 80001dc:	2200      	movs	r2, #0
+ 80001de:	719a      	strb	r2, [r3, #6]
+	exitSensor->LastTriggered	= 0;
+ 80001e0:	687b      	ldr	r3, [r7, #4]
+ 80001e2:	2200      	movs	r2, #0
+ 80001e4:	609a      	str	r2, [r3, #8]
+}
+ 80001e6:	bf00      	nop
+ 80001e8:	3714      	adds	r7, #20
+ 80001ea:	46bd      	mov	sp, r7
+ 80001ec:	bc80      	pop	{r7}
+ 80001ee:	4770      	bx	lr
+ 80001f0:	40010c00 	.word	0x40010c00
+
+080001f4 <LYJ_FC51_Debouncing>:
+
+void LYJ_FC51_Debouncing(
+		LYJ_FC51_TypeDef *fc51,
+		uint32_t debounceTime
+		)
+{
+ 80001f4:	b580      	push	{r7, lr}
+ 80001f6:	b084      	sub	sp, #16
+ 80001f8:	af00      	add	r7, sp, #0
+ 80001fa:	6078      	str	r0, [r7, #4]
+ 80001fc:	6039      	str	r1, [r7, #0]
+	if(fc51->IsTriggered == LYJ_SENSOR_TRIGGERED)
+ 80001fe:	687b      	ldr	r3, [r7, #4]
+ 8000200:	799b      	ldrb	r3, [r3, #6]
+ 8000202:	b2db      	uxtb	r3, r3
+ 8000204:	2b01      	cmp	r3, #1
+ 8000206:	d122      	bne.n	800024e <LYJ_FC51_Debouncing+0x5a>
+	{
+		fc51->CountTick = LYJ_GetTick();
+ 8000208:	f7ff ffb6 	bl	8000178 <LYJ_GetTick>
+ 800020c:	4602      	mov	r2, r0
+ 800020e:	687b      	ldr	r3, [r7, #4]
+ 8000210:	60da      	str	r2, [r3, #12]
+
+	  if(fc51->CountTick - fc51->LastTriggered >= debounceTime)
+ 8000212:	687b      	ldr	r3, [r7, #4]
+ 8000214:	68da      	ldr	r2, [r3, #12]
+ 8000216:	687b      	ldr	r3, [r7, #4]
+ 8000218:	689b      	ldr	r3, [r3, #8]
+ 800021a:	1ad3      	subs	r3, r2, r3
+ 800021c:	683a      	ldr	r2, [r7, #0]
+ 800021e:	429a      	cmp	r2, r3
+ 8000220:	d815      	bhi.n	800024e <LYJ_FC51_Debouncing+0x5a>
+	  {
+		  fc51->IsTriggered = LYJ_SENSOR_NOT_TRIGGERED;
+ 8000222:	687b      	ldr	r3, [r7, #4]
+ 8000224:	2200      	movs	r2, #0
+ 8000226:	719a      	strb	r2, [r3, #6]
+
+		  uint32_t idr = fc51->GPIOx->IDR;
+ 8000228:	687b      	ldr	r3, [r7, #4]
+ 800022a:	681b      	ldr	r3, [r3, #0]
+ 800022c:	689b      	ldr	r3, [r3, #8]
+ 800022e:	60fb      	str	r3, [r7, #12]
+		  uint32_t pin = fc51->GPIO_PIN_x;
+ 8000230:	687b      	ldr	r3, [r7, #4]
+ 8000232:	889b      	ldrh	r3, [r3, #4]
+ 8000234:	60bb      	str	r3, [r7, #8]
+
+		  if		((idr & pin) == 0)
+ 8000236:	68fa      	ldr	r2, [r7, #12]
+ 8000238:	68bb      	ldr	r3, [r7, #8]
+ 800023a:	4013      	ands	r3, r2
+ 800023c:	2b00      	cmp	r3, #0
+ 800023e:	d103      	bne.n	8000248 <LYJ_FC51_Debouncing+0x54>
+			  fc51->IsTriggeredValid	= LYJ_SENSOR_TRIGGERED_VALID;
+ 8000240:	687b      	ldr	r3, [r7, #4]
+ 8000242:	2201      	movs	r2, #1
+ 8000244:	71da      	strb	r2, [r3, #7]
+		  else
+			  fc51->IsTriggeredValid	= LYJ_SENSOR_TRIGGERED_NOT_VALID;
+	  }
+	}
+}
+ 8000246:	e002      	b.n	800024e <LYJ_FC51_Debouncing+0x5a>
+			  fc51->IsTriggeredValid	= LYJ_SENSOR_TRIGGERED_NOT_VALID;
+ 8000248:	687b      	ldr	r3, [r7, #4]
+ 800024a:	2200      	movs	r2, #0
+ 800024c:	71da      	strb	r2, [r3, #7]
+}
+ 800024e:	bf00      	nop
+ 8000250:	3710      	adds	r7, #16
+ 8000252:	46bd      	mov	sp, r7
+ 8000254:	bd80      	pop	{r7, pc}
+	...
+
+08000258 <LYJ_3D7S_Init>:
+} LYJ_3D7S_TypeDef;
+
+void LYJ_3D7S_Init(
+		LYJ_3D7S_TypeDef *seg
+		)
+{
+ 8000258:	b480      	push	{r7}
+ 800025a:	b083      	sub	sp, #12
+ 800025c:	af00      	add	r7, sp, #0
+ 800025e:	6078      	str	r0, [r7, #4]
+	// Ones
+	seg->DigitPin_GPIOx[0]		= GPIOA;
+ 8000260:	687b      	ldr	r3, [r7, #4]
+ 8000262:	4a30      	ldr	r2, [pc, #192]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 8000264:	601a      	str	r2, [r3, #0]
+	seg->DigitPin_GPIO_PIN_x[0] = GPIO_PIN_1;
+ 8000266:	687b      	ldr	r3, [r7, #4]
+ 8000268:	2202      	movs	r2, #2
+ 800026a:	819a      	strh	r2, [r3, #12]
+	// Tens
+	seg->DigitPin_GPIOx[1]		= GPIOA;
+ 800026c:	687b      	ldr	r3, [r7, #4]
+ 800026e:	4a2d      	ldr	r2, [pc, #180]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 8000270:	605a      	str	r2, [r3, #4]
+	seg->DigitPin_GPIO_PIN_x[1] = GPIO_PIN_2;
+ 8000272:	687b      	ldr	r3, [r7, #4]
+ 8000274:	2204      	movs	r2, #4
+ 8000276:	81da      	strh	r2, [r3, #14]
+	// Hundred
+	seg->DigitPin_GPIOx[2]		= GPIOB;
+ 8000278:	687b      	ldr	r3, [r7, #4]
+ 800027a:	4a2b      	ldr	r2, [pc, #172]	@ (8000328 <LYJ_3D7S_Init+0xd0>)
+ 800027c:	609a      	str	r2, [r3, #8]
+	seg->DigitPin_GPIO_PIN_x[2] = GPIO_PIN_10;
+ 800027e:	687b      	ldr	r3, [r7, #4]
+ 8000280:	f44f 6280 	mov.w	r2, #1024	@ 0x400
+ 8000284:	821a      	strh	r2, [r3, #16]
+
+	// Segment A
+	seg->SegmentPin_GPIOx[0] 		= GPIOB;
+ 8000286:	687b      	ldr	r3, [r7, #4]
+ 8000288:	4a27      	ldr	r2, [pc, #156]	@ (8000328 <LYJ_3D7S_Init+0xd0>)
+ 800028a:	615a      	str	r2, [r3, #20]
+	seg->SegmentPin_GPIO_PIN_x[0]	= GPIO_PIN_1;
+ 800028c:	687b      	ldr	r3, [r7, #4]
+ 800028e:	2202      	movs	r2, #2
+ 8000290:	869a      	strh	r2, [r3, #52]	@ 0x34
+	// Segment B
+	seg->SegmentPin_GPIOx[1] 		= GPIOA;
+ 8000292:	687b      	ldr	r3, [r7, #4]
+ 8000294:	4a23      	ldr	r2, [pc, #140]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 8000296:	619a      	str	r2, [r3, #24]
+	seg->SegmentPin_GPIO_PIN_x[1]	= GPIO_PIN_0;
+ 8000298:	687b      	ldr	r3, [r7, #4]
+ 800029a:	2201      	movs	r2, #1
+ 800029c:	86da      	strh	r2, [r3, #54]	@ 0x36
+	// Segment C
+	seg->SegmentPin_GPIOx[2]		= GPIOA;
+ 800029e:	687b      	ldr	r3, [r7, #4]
+ 80002a0:	4a20      	ldr	r2, [pc, #128]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 80002a2:	61da      	str	r2, [r3, #28]
+	seg->SegmentPin_GPIO_PIN_x[2]	= GPIO_PIN_4;
+ 80002a4:	687b      	ldr	r3, [r7, #4]
+ 80002a6:	2210      	movs	r2, #16
+ 80002a8:	871a      	strh	r2, [r3, #56]	@ 0x38
+	// Segment D
+	seg->SegmentPin_GPIOx[3]		= GPIOA;
+ 80002aa:	687b      	ldr	r3, [r7, #4]
+ 80002ac:	4a1d      	ldr	r2, [pc, #116]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 80002ae:	621a      	str	r2, [r3, #32]
+	seg->SegmentPin_GPIO_PIN_x[3]	= GPIO_PIN_6;
+ 80002b0:	687b      	ldr	r3, [r7, #4]
+ 80002b2:	2240      	movs	r2, #64	@ 0x40
+ 80002b4:	875a      	strh	r2, [r3, #58]	@ 0x3a
+	// Segment E
+	seg->SegmentPin_GPIOx[4]		= GPIOA;
+ 80002b6:	687b      	ldr	r3, [r7, #4]
+ 80002b8:	4a1a      	ldr	r2, [pc, #104]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 80002ba:	625a      	str	r2, [r3, #36]	@ 0x24
+	seg->SegmentPin_GPIO_PIN_x[4]	= GPIO_PIN_7;
+ 80002bc:	687b      	ldr	r3, [r7, #4]
+ 80002be:	2280      	movs	r2, #128	@ 0x80
+ 80002c0:	879a      	strh	r2, [r3, #60]	@ 0x3c
+	// Segment F
+	seg->SegmentPin_GPIOx[5]		= GPIOB;
+ 80002c2:	687b      	ldr	r3, [r7, #4]
+ 80002c4:	4a18      	ldr	r2, [pc, #96]	@ (8000328 <LYJ_3D7S_Init+0xd0>)
+ 80002c6:	629a      	str	r2, [r3, #40]	@ 0x28
+	seg->SegmentPin_GPIO_PIN_x[5]	= GPIO_PIN_0;
+ 80002c8:	687b      	ldr	r3, [r7, #4]
+ 80002ca:	2201      	movs	r2, #1
+ 80002cc:	87da      	strh	r2, [r3, #62]	@ 0x3e
+	// Segment G
+	seg->SegmentPin_GPIOx[6]		= GPIOA;
+ 80002ce:	687b      	ldr	r3, [r7, #4]
+ 80002d0:	4a14      	ldr	r2, [pc, #80]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 80002d2:	62da      	str	r2, [r3, #44]	@ 0x2c
+	seg->SegmentPin_GPIO_PIN_x[6]	= GPIO_PIN_3;
+ 80002d4:	687b      	ldr	r3, [r7, #4]
+ 80002d6:	2208      	movs	r2, #8
+ 80002d8:	f8a3 2040 	strh.w	r2, [r3, #64]	@ 0x40
+	// Dot
+	seg->SegmentPin_GPIOx[7]		= GPIOA;
+ 80002dc:	687b      	ldr	r3, [r7, #4]
+ 80002de:	4a11      	ldr	r2, [pc, #68]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 80002e0:	631a      	str	r2, [r3, #48]	@ 0x30
+	seg->SegmentPin_GPIO_PIN_x[7]	= GPIO_PIN_5;
+ 80002e2:	687b      	ldr	r3, [r7, #4]
+ 80002e4:	2220      	movs	r2, #32
+ 80002e6:	f8a3 2042 	strh.w	r2, [r3, #66]	@ 0x42
+
+	seg->Buffer[0] = 0x00;
+ 80002ea:	687b      	ldr	r3, [r7, #4]
+ 80002ec:	2200      	movs	r2, #0
+ 80002ee:	f883 2044 	strb.w	r2, [r3, #68]	@ 0x44
+	seg->Buffer[1] = 0x00;
+ 80002f2:	687b      	ldr	r3, [r7, #4]
+ 80002f4:	2200      	movs	r2, #0
+ 80002f6:	f883 2045 	strb.w	r2, [r3, #69]	@ 0x45
+	seg->Buffer[2] = 0x00;
+ 80002fa:	687b      	ldr	r3, [r7, #4]
+ 80002fc:	2200      	movs	r2, #0
+ 80002fe:	f883 2046 	strb.w	r2, [r3, #70]	@ 0x46
+
+	seg->ScanIndex = 0;
+ 8000302:	687b      	ldr	r3, [r7, #4]
+ 8000304:	2200      	movs	r2, #0
+ 8000306:	f883 2047 	strb.w	r2, [r3, #71]	@ 0x47
+
+	GPIOA->BRR = 0xFF;
+ 800030a:	4b06      	ldr	r3, [pc, #24]	@ (8000324 <LYJ_3D7S_Init+0xcc>)
+ 800030c:	22ff      	movs	r2, #255	@ 0xff
+ 800030e:	615a      	str	r2, [r3, #20]
+	GPIOB->BRR = (0x01 << 0) | (0x01 << 1) | (0x01 << 10);
+ 8000310:	4b05      	ldr	r3, [pc, #20]	@ (8000328 <LYJ_3D7S_Init+0xd0>)
+ 8000312:	f240 4203 	movw	r2, #1027	@ 0x403
+ 8000316:	615a      	str	r2, [r3, #20]
+}
+ 8000318:	bf00      	nop
+ 800031a:	370c      	adds	r7, #12
+ 800031c:	46bd      	mov	sp, r7
+ 800031e:	bc80      	pop	{r7}
+ 8000320:	4770      	bx	lr
+ 8000322:	bf00      	nop
+ 8000324:	40010800 	.word	0x40010800
+ 8000328:	40010c00 	.word	0x40010c00
+
+0800032c <LYJ_3D7S_WriteDigit>:
+
+void LYJ_3D7S_WriteDigit(
+		LYJ_3D7S_TypeDef *seg,
+		uint8_t digit
+		)
+{
+ 800032c:	b480      	push	{r7}
+ 800032e:	b085      	sub	sp, #20
+ 8000330:	af00      	add	r7, sp, #0
+ 8000332:	6078      	str	r0, [r7, #4]
+ 8000334:	460b      	mov	r3, r1
+ 8000336:	70fb      	strb	r3, [r7, #3]
+	for (uint8_t i = 0; i < 3; i++)
+ 8000338:	2300      	movs	r3, #0
+ 800033a:	73fb      	strb	r3, [r7, #15]
+ 800033c:	e01f      	b.n	800037e <LYJ_3D7S_WriteDigit+0x52>
+	{
+		if (i == digit)
+ 800033e:	7bfa      	ldrb	r2, [r7, #15]
+ 8000340:	78fb      	ldrb	r3, [r7, #3]
+ 8000342:	429a      	cmp	r2, r3
+ 8000344:	d10c      	bne.n	8000360 <LYJ_3D7S_WriteDigit+0x34>
+			seg->DigitPin_GPIOx[i]->BRR  = seg->DigitPin_GPIO_PIN_x[i];
+ 8000346:	7bfb      	ldrb	r3, [r7, #15]
+ 8000348:	687a      	ldr	r2, [r7, #4]
+ 800034a:	3304      	adds	r3, #4
+ 800034c:	005b      	lsls	r3, r3, #1
+ 800034e:	4413      	add	r3, r2
+ 8000350:	8899      	ldrh	r1, [r3, #4]
+ 8000352:	7bfa      	ldrb	r2, [r7, #15]
+ 8000354:	687b      	ldr	r3, [r7, #4]
+ 8000356:	f853 3022 	ldr.w	r3, [r3, r2, lsl #2]
+ 800035a:	460a      	mov	r2, r1
+ 800035c:	615a      	str	r2, [r3, #20]
+ 800035e:	e00b      	b.n	8000378 <LYJ_3D7S_WriteDigit+0x4c>
+		else
+			seg->DigitPin_GPIOx[i]->BSRR = seg->DigitPin_GPIO_PIN_x[i];
+ 8000360:	7bfb      	ldrb	r3, [r7, #15]
+ 8000362:	687a      	ldr	r2, [r7, #4]
+ 8000364:	3304      	adds	r3, #4
+ 8000366:	005b      	lsls	r3, r3, #1
+ 8000368:	4413      	add	r3, r2
+ 800036a:	8899      	ldrh	r1, [r3, #4]
+ 800036c:	7bfa      	ldrb	r2, [r7, #15]
+ 800036e:	687b      	ldr	r3, [r7, #4]
+ 8000370:	f853 3022 	ldr.w	r3, [r3, r2, lsl #2]
+ 8000374:	460a      	mov	r2, r1
+ 8000376:	611a      	str	r2, [r3, #16]
+	for (uint8_t i = 0; i < 3; i++)
+ 8000378:	7bfb      	ldrb	r3, [r7, #15]
+ 800037a:	3301      	adds	r3, #1
+ 800037c:	73fb      	strb	r3, [r7, #15]
+ 800037e:	7bfb      	ldrb	r3, [r7, #15]
+ 8000380:	2b02      	cmp	r3, #2
+ 8000382:	d9dc      	bls.n	800033e <LYJ_3D7S_WriteDigit+0x12>
+	}
+}
+ 8000384:	bf00      	nop
+ 8000386:	bf00      	nop
+ 8000388:	3714      	adds	r7, #20
+ 800038a:	46bd      	mov	sp, r7
+ 800038c:	bc80      	pop	{r7}
+ 800038e:	4770      	bx	lr
+
+08000390 <LYJ_3D7S_WriteSegment>:
+
+void LYJ_3D7S_WriteSegment(
+		LYJ_3D7S_TypeDef *seg,
+		uint8_t segmentCode
+		)
+{
+ 8000390:	b480      	push	{r7}
+ 8000392:	b085      	sub	sp, #20
+ 8000394:	af00      	add	r7, sp, #0
+ 8000396:	6078      	str	r0, [r7, #4]
+ 8000398:	460b      	mov	r3, r1
+ 800039a:	70fb      	strb	r3, [r7, #3]
+	for (uint8_t i = 0; i < 8; i++)
+ 800039c:	2300      	movs	r3, #0
+ 800039e:	73fb      	strb	r3, [r7, #15]
+ 80003a0:	e027      	b.n	80003f2 <LYJ_3D7S_WriteSegment+0x62>
+	{
+		if ( (segmentCode >> i) & 0x01 )
+ 80003a2:	78fa      	ldrb	r2, [r7, #3]
+ 80003a4:	7bfb      	ldrb	r3, [r7, #15]
+ 80003a6:	fa42 f303 	asr.w	r3, r2, r3
+ 80003aa:	f003 0301 	and.w	r3, r3, #1
+ 80003ae:	2b00      	cmp	r3, #0
+ 80003b0:	d00e      	beq.n	80003d0 <LYJ_3D7S_WriteSegment+0x40>
+			seg->SegmentPin_GPIOx[i]->BSRR = seg->SegmentPin_GPIO_PIN_x[i]; // 置高（点亮该段）
+ 80003b2:	7bfb      	ldrb	r3, [r7, #15]
+ 80003b4:	687a      	ldr	r2, [r7, #4]
+ 80003b6:	3318      	adds	r3, #24
+ 80003b8:	005b      	lsls	r3, r3, #1
+ 80003ba:	4413      	add	r3, r2
+ 80003bc:	8899      	ldrh	r1, [r3, #4]
+ 80003be:	7bfb      	ldrb	r3, [r7, #15]
+ 80003c0:	687a      	ldr	r2, [r7, #4]
+ 80003c2:	3304      	adds	r3, #4
+ 80003c4:	009b      	lsls	r3, r3, #2
+ 80003c6:	4413      	add	r3, r2
+ 80003c8:	685b      	ldr	r3, [r3, #4]
+ 80003ca:	460a      	mov	r2, r1
+ 80003cc:	611a      	str	r2, [r3, #16]
+ 80003ce:	e00d      	b.n	80003ec <LYJ_3D7S_WriteSegment+0x5c>
+		else
+			seg->SegmentPin_GPIOx[i]->BRR  = seg->SegmentPin_GPIO_PIN_x[i]; // 拉低（熄灭该段）
+ 80003d0:	7bfb      	ldrb	r3, [r7, #15]
+ 80003d2:	687a      	ldr	r2, [r7, #4]
+ 80003d4:	3318      	adds	r3, #24
+ 80003d6:	005b      	lsls	r3, r3, #1
+ 80003d8:	4413      	add	r3, r2
+ 80003da:	8899      	ldrh	r1, [r3, #4]
+ 80003dc:	7bfb      	ldrb	r3, [r7, #15]
+ 80003de:	687a      	ldr	r2, [r7, #4]
+ 80003e0:	3304      	adds	r3, #4
+ 80003e2:	009b      	lsls	r3, r3, #2
+ 80003e4:	4413      	add	r3, r2
+ 80003e6:	685b      	ldr	r3, [r3, #4]
+ 80003e8:	460a      	mov	r2, r1
+ 80003ea:	615a      	str	r2, [r3, #20]
+	for (uint8_t i = 0; i < 8; i++)
+ 80003ec:	7bfb      	ldrb	r3, [r7, #15]
+ 80003ee:	3301      	adds	r3, #1
+ 80003f0:	73fb      	strb	r3, [r7, #15]
+ 80003f2:	7bfb      	ldrb	r3, [r7, #15]
+ 80003f4:	2b07      	cmp	r3, #7
+ 80003f6:	d9d4      	bls.n	80003a2 <LYJ_3D7S_WriteSegment+0x12>
+	}
+}
+ 80003f8:	bf00      	nop
+ 80003fa:	bf00      	nop
+ 80003fc:	3714      	adds	r7, #20
+ 80003fe:	46bd      	mov	sp, r7
+ 8000400:	bc80      	pop	{r7}
+ 8000402:	4770      	bx	lr
+
+08000404 <LYJ_3D7S_WriteNumber>:
+
+void LYJ_3D7S_WriteNumber(
+		LYJ_3D7S_TypeDef *seg,
+		uint16_t decNumber
+		)
+{
+ 8000404:	b480      	push	{r7}
+ 8000406:	b085      	sub	sp, #20
+ 8000408:	af00      	add	r7, sp, #0
+ 800040a:	6078      	str	r0, [r7, #4]
+ 800040c:	460b      	mov	r3, r1
+ 800040e:	807b      	strh	r3, [r7, #2]
+	if (decNumber > 999)
+ 8000410:	887b      	ldrh	r3, [r7, #2]
+ 8000412:	f5b3 7f7a 	cmp.w	r3, #1000	@ 0x3e8
+ 8000416:	d302      	bcc.n	800041e <LYJ_3D7S_WriteNumber+0x1a>
+		decNumber = 999;
+ 8000418:	f240 33e7 	movw	r3, #999	@ 0x3e7
+ 800041c:	807b      	strh	r3, [r7, #2]
+
+	uint8_t hundreds = decNumber / 100;
+ 800041e:	887b      	ldrh	r3, [r7, #2]
+ 8000420:	4a23      	ldr	r2, [pc, #140]	@ (80004b0 <LYJ_3D7S_WriteNumber+0xac>)
+ 8000422:	fba2 2303 	umull	r2, r3, r2, r3
+ 8000426:	095b      	lsrs	r3, r3, #5
+ 8000428:	b29b      	uxth	r3, r3
+ 800042a:	73fb      	strb	r3, [r7, #15]
+	uint8_t tens = decNumber / 10 % 10;
+ 800042c:	887b      	ldrh	r3, [r7, #2]
+ 800042e:	4a21      	ldr	r2, [pc, #132]	@ (80004b4 <LYJ_3D7S_WriteNumber+0xb0>)
+ 8000430:	fba2 2303 	umull	r2, r3, r2, r3
+ 8000434:	08db      	lsrs	r3, r3, #3
+ 8000436:	b29a      	uxth	r2, r3
+ 8000438:	4b1e      	ldr	r3, [pc, #120]	@ (80004b4 <LYJ_3D7S_WriteNumber+0xb0>)
+ 800043a:	fba3 1302 	umull	r1, r3, r3, r2
+ 800043e:	08d9      	lsrs	r1, r3, #3
+ 8000440:	460b      	mov	r3, r1
+ 8000442:	009b      	lsls	r3, r3, #2
+ 8000444:	440b      	add	r3, r1
+ 8000446:	005b      	lsls	r3, r3, #1
+ 8000448:	1ad3      	subs	r3, r2, r3
+ 800044a:	b29b      	uxth	r3, r3
+ 800044c:	73bb      	strb	r3, [r7, #14]
+	uint8_t ones = decNumber % 10;
+ 800044e:	887a      	ldrh	r2, [r7, #2]
+ 8000450:	4b18      	ldr	r3, [pc, #96]	@ (80004b4 <LYJ_3D7S_WriteNumber+0xb0>)
+ 8000452:	fba3 1302 	umull	r1, r3, r3, r2
+ 8000456:	08d9      	lsrs	r1, r3, #3
+ 8000458:	460b      	mov	r3, r1
+ 800045a:	009b      	lsls	r3, r3, #2
+ 800045c:	440b      	add	r3, r1
+ 800045e:	005b      	lsls	r3, r3, #1
+ 8000460:	1ad3      	subs	r3, r2, r3
+ 8000462:	b29b      	uxth	r3, r3
+ 8000464:	737b      	strb	r3, [r7, #13]
+
+	if (hundreds == 0)
+ 8000466:	7bfb      	ldrb	r3, [r7, #15]
+ 8000468:	2b00      	cmp	r3, #0
+ 800046a:	d101      	bne.n	8000470 <LYJ_3D7S_WriteNumber+0x6c>
+		hundreds = 10;
+ 800046c:	230a      	movs	r3, #10
+ 800046e:	73fb      	strb	r3, [r7, #15]
+
+	if (hundreds == 10 && tens == 0)
+ 8000470:	7bfb      	ldrb	r3, [r7, #15]
+ 8000472:	2b0a      	cmp	r3, #10
+ 8000474:	d104      	bne.n	8000480 <LYJ_3D7S_WriteNumber+0x7c>
+ 8000476:	7bbb      	ldrb	r3, [r7, #14]
+ 8000478:	2b00      	cmp	r3, #0
+ 800047a:	d101      	bne.n	8000480 <LYJ_3D7S_WriteNumber+0x7c>
+		tens = 10;
+ 800047c:	230a      	movs	r3, #10
+ 800047e:	73bb      	strb	r3, [r7, #14]
+
+	seg->Buffer[2] = LYJ_7SEGMENT_NUMBER_LIBRARY[hundreds];
+ 8000480:	7bfb      	ldrb	r3, [r7, #15]
+ 8000482:	4a0d      	ldr	r2, [pc, #52]	@ (80004b8 <LYJ_3D7S_WriteNumber+0xb4>)
+ 8000484:	5cd2      	ldrb	r2, [r2, r3]
+ 8000486:	687b      	ldr	r3, [r7, #4]
+ 8000488:	f883 2046 	strb.w	r2, [r3, #70]	@ 0x46
+	seg->Buffer[1] = LYJ_7SEGMENT_NUMBER_LIBRARY[tens];
+ 800048c:	7bbb      	ldrb	r3, [r7, #14]
+ 800048e:	4a0a      	ldr	r2, [pc, #40]	@ (80004b8 <LYJ_3D7S_WriteNumber+0xb4>)
+ 8000490:	5cd2      	ldrb	r2, [r2, r3]
+ 8000492:	687b      	ldr	r3, [r7, #4]
+ 8000494:	f883 2045 	strb.w	r2, [r3, #69]	@ 0x45
+	seg->Buffer[0] = LYJ_7SEGMENT_NUMBER_LIBRARY[ones];
+ 8000498:	7b7b      	ldrb	r3, [r7, #13]
+ 800049a:	4a07      	ldr	r2, [pc, #28]	@ (80004b8 <LYJ_3D7S_WriteNumber+0xb4>)
+ 800049c:	5cd2      	ldrb	r2, [r2, r3]
+ 800049e:	687b      	ldr	r3, [r7, #4]
+ 80004a0:	f883 2044 	strb.w	r2, [r3, #68]	@ 0x44
+
+}
+ 80004a4:	bf00      	nop
+ 80004a6:	3714      	adds	r7, #20
+ 80004a8:	46bd      	mov	sp, r7
+ 80004aa:	bc80      	pop	{r7}
+ 80004ac:	4770      	bx	lr
+ 80004ae:	bf00      	nop
+ 80004b0:	51eb851f 	.word	0x51eb851f
+ 80004b4:	cccccccd 	.word	0xcccccccd
+ 80004b8:	20000000 	.word	0x20000000
+
+080004bc <LYJ_3D7S_CharToCode>:
+
+static uint8_t LYJ_3D7S_CharToCode(
+		char ch
+		)
+{
+ 80004bc:	b480      	push	{r7}
+ 80004be:	b083      	sub	sp, #12
+ 80004c0:	af00      	add	r7, sp, #0
+ 80004c2:	4603      	mov	r3, r0
+ 80004c4:	71fb      	strb	r3, [r7, #7]
+	if (ch >= 'A' && ch <= 'Z') return LYJ_7SEGMENT_LETTER_LIBRARY[ch - 'A'];
+ 80004c6:	79fb      	ldrb	r3, [r7, #7]
+ 80004c8:	2b40      	cmp	r3, #64	@ 0x40
+ 80004ca:	d907      	bls.n	80004dc <LYJ_3D7S_CharToCode+0x20>
+ 80004cc:	79fb      	ldrb	r3, [r7, #7]
+ 80004ce:	2b5a      	cmp	r3, #90	@ 0x5a
+ 80004d0:	d804      	bhi.n	80004dc <LYJ_3D7S_CharToCode+0x20>
+ 80004d2:	79fb      	ldrb	r3, [r7, #7]
+ 80004d4:	3b41      	subs	r3, #65	@ 0x41
+ 80004d6:	4a0f      	ldr	r2, [pc, #60]	@ (8000514 <LYJ_3D7S_CharToCode+0x58>)
+ 80004d8:	5cd3      	ldrb	r3, [r2, r3]
+ 80004da:	e016      	b.n	800050a <LYJ_3D7S_CharToCode+0x4e>
+	if (ch >= 'a' && ch <= 'z') return LYJ_7SEGMENT_LETTER_LIBRARY[ch - 'a'];
+ 80004dc:	79fb      	ldrb	r3, [r7, #7]
+ 80004de:	2b60      	cmp	r3, #96	@ 0x60
+ 80004e0:	d907      	bls.n	80004f2 <LYJ_3D7S_CharToCode+0x36>
+ 80004e2:	79fb      	ldrb	r3, [r7, #7]
+ 80004e4:	2b7a      	cmp	r3, #122	@ 0x7a
+ 80004e6:	d804      	bhi.n	80004f2 <LYJ_3D7S_CharToCode+0x36>
+ 80004e8:	79fb      	ldrb	r3, [r7, #7]
+ 80004ea:	3b61      	subs	r3, #97	@ 0x61
+ 80004ec:	4a09      	ldr	r2, [pc, #36]	@ (8000514 <LYJ_3D7S_CharToCode+0x58>)
+ 80004ee:	5cd3      	ldrb	r3, [r2, r3]
+ 80004f0:	e00b      	b.n	800050a <LYJ_3D7S_CharToCode+0x4e>
+	if (ch >= '0' && ch <= '9') return LYJ_7SEGMENT_NUMBER_LIBRARY[ch - '0'];
+ 80004f2:	79fb      	ldrb	r3, [r7, #7]
+ 80004f4:	2b2f      	cmp	r3, #47	@ 0x2f
+ 80004f6:	d907      	bls.n	8000508 <LYJ_3D7S_CharToCode+0x4c>
+ 80004f8:	79fb      	ldrb	r3, [r7, #7]
+ 80004fa:	2b39      	cmp	r3, #57	@ 0x39
+ 80004fc:	d804      	bhi.n	8000508 <LYJ_3D7S_CharToCode+0x4c>
+ 80004fe:	79fb      	ldrb	r3, [r7, #7]
+ 8000500:	3b30      	subs	r3, #48	@ 0x30
+ 8000502:	4a05      	ldr	r2, [pc, #20]	@ (8000518 <LYJ_3D7S_CharToCode+0x5c>)
+ 8000504:	5cd3      	ldrb	r3, [r2, r3]
+ 8000506:	e000      	b.n	800050a <LYJ_3D7S_CharToCode+0x4e>
+	return 0x00;
+ 8000508:	2300      	movs	r3, #0
+}
+ 800050a:	4618      	mov	r0, r3
+ 800050c:	370c      	adds	r7, #12
+ 800050e:	46bd      	mov	sp, r7
+ 8000510:	bc80      	pop	{r7}
+ 8000512:	4770      	bx	lr
+ 8000514:	08000b7c 	.word	0x08000b7c
+ 8000518:	20000000 	.word	0x20000000
+
+0800051c <LYJ_3D7S_WriteString>:
+
+void LYJ_3D7S_WriteString(
+		LYJ_3D7S_TypeDef *seg,
+		const char *str
+		)
+{
+ 800051c:	b580      	push	{r7, lr}
+ 800051e:	b082      	sub	sp, #8
+ 8000520:	af00      	add	r7, sp, #0
+ 8000522:	6078      	str	r0, [r7, #4]
+ 8000524:	6039      	str	r1, [r7, #0]
+	if (str[0] != '\0')
+ 8000526:	683b      	ldr	r3, [r7, #0]
+ 8000528:	781b      	ldrb	r3, [r3, #0]
+ 800052a:	2b00      	cmp	r3, #0
+ 800052c:	d00a      	beq.n	8000544 <LYJ_3D7S_WriteString+0x28>
+		seg->Buffer[2] = LYJ_3D7S_CharToCode(str[0]);
+ 800052e:	683b      	ldr	r3, [r7, #0]
+ 8000530:	781b      	ldrb	r3, [r3, #0]
+ 8000532:	4618      	mov	r0, r3
+ 8000534:	f7ff ffc2 	bl	80004bc <LYJ_3D7S_CharToCode>
+ 8000538:	4603      	mov	r3, r0
+ 800053a:	461a      	mov	r2, r3
+ 800053c:	687b      	ldr	r3, [r7, #4]
+ 800053e:	f883 2046 	strb.w	r2, [r3, #70]	@ 0x46
+ 8000542:	e003      	b.n	800054c <LYJ_3D7S_WriteString+0x30>
+	else
+		seg->Buffer[2] = 0x00;
+ 8000544:	687b      	ldr	r3, [r7, #4]
+ 8000546:	2200      	movs	r2, #0
+ 8000548:	f883 2046 	strb.w	r2, [r3, #70]	@ 0x46
+
+	if (str[0] != '\0' && str[1] != '\0')
+ 800054c:	683b      	ldr	r3, [r7, #0]
+ 800054e:	781b      	ldrb	r3, [r3, #0]
+ 8000550:	2b00      	cmp	r3, #0
+ 8000552:	d010      	beq.n	8000576 <LYJ_3D7S_WriteString+0x5a>
+ 8000554:	683b      	ldr	r3, [r7, #0]
+ 8000556:	3301      	adds	r3, #1
+ 8000558:	781b      	ldrb	r3, [r3, #0]
+ 800055a:	2b00      	cmp	r3, #0
+ 800055c:	d00b      	beq.n	8000576 <LYJ_3D7S_WriteString+0x5a>
+		seg->Buffer[1] = LYJ_3D7S_CharToCode(str[1]);
+ 800055e:	683b      	ldr	r3, [r7, #0]
+ 8000560:	3301      	adds	r3, #1
+ 8000562:	781b      	ldrb	r3, [r3, #0]
+ 8000564:	4618      	mov	r0, r3
+ 8000566:	f7ff ffa9 	bl	80004bc <LYJ_3D7S_CharToCode>
+ 800056a:	4603      	mov	r3, r0
+ 800056c:	461a      	mov	r2, r3
+ 800056e:	687b      	ldr	r3, [r7, #4]
+ 8000570:	f883 2045 	strb.w	r2, [r3, #69]	@ 0x45
+ 8000574:	e003      	b.n	800057e <LYJ_3D7S_WriteString+0x62>
+	else
+		seg->Buffer[1] = 0x00;
+ 8000576:	687b      	ldr	r3, [r7, #4]
+ 8000578:	2200      	movs	r2, #0
+ 800057a:	f883 2045 	strb.w	r2, [r3, #69]	@ 0x45
+
+	if (str[0] != '\0' && str[1] != '\0' && str[2] != '\0')
+ 800057e:	683b      	ldr	r3, [r7, #0]
+ 8000580:	781b      	ldrb	r3, [r3, #0]
+ 8000582:	2b00      	cmp	r3, #0
+ 8000584:	d015      	beq.n	80005b2 <LYJ_3D7S_WriteString+0x96>
+ 8000586:	683b      	ldr	r3, [r7, #0]
+ 8000588:	3301      	adds	r3, #1
+ 800058a:	781b      	ldrb	r3, [r3, #0]
+ 800058c:	2b00      	cmp	r3, #0
+ 800058e:	d010      	beq.n	80005b2 <LYJ_3D7S_WriteString+0x96>
+ 8000590:	683b      	ldr	r3, [r7, #0]
+ 8000592:	3302      	adds	r3, #2
+ 8000594:	781b      	ldrb	r3, [r3, #0]
+ 8000596:	2b00      	cmp	r3, #0
+ 8000598:	d00b      	beq.n	80005b2 <LYJ_3D7S_WriteString+0x96>
+		seg->Buffer[0] = LYJ_3D7S_CharToCode(str[2]);
+ 800059a:	683b      	ldr	r3, [r7, #0]
+ 800059c:	3302      	adds	r3, #2
+ 800059e:	781b      	ldrb	r3, [r3, #0]
+ 80005a0:	4618      	mov	r0, r3
+ 80005a2:	f7ff ff8b 	bl	80004bc <LYJ_3D7S_CharToCode>
+ 80005a6:	4603      	mov	r3, r0
+ 80005a8:	461a      	mov	r2, r3
+ 80005aa:	687b      	ldr	r3, [r7, #4]
+ 80005ac:	f883 2044 	strb.w	r2, [r3, #68]	@ 0x44
+ 80005b0:	e004      	b.n	80005bc <LYJ_3D7S_WriteString+0xa0>
+	else
+		seg->Buffer[0] = 0x00;
+ 80005b2:	687b      	ldr	r3, [r7, #4]
+ 80005b4:	2200      	movs	r2, #0
+ 80005b6:	f883 2044 	strb.w	r2, [r3, #68]	@ 0x44
+}
+ 80005ba:	bf00      	nop
+ 80005bc:	bf00      	nop
+ 80005be:	3708      	adds	r7, #8
+ 80005c0:	46bd      	mov	sp, r7
+ 80005c2:	bd80      	pop	{r7, pc}
+
+080005c4 <LYJ_3D7S_Scan>:
+
+void LYJ_3D7S_Scan(
+		LYJ_3D7S_TypeDef *seg
+		)
+{
+ 80005c4:	b580      	push	{r7, lr}
+ 80005c6:	b082      	sub	sp, #8
+ 80005c8:	af00      	add	r7, sp, #0
+ 80005ca:	6078      	str	r0, [r7, #4]
+		LYJ_3D7S_WriteDigit(seg, 0xFF);
+ 80005cc:	21ff      	movs	r1, #255	@ 0xff
+ 80005ce:	6878      	ldr	r0, [r7, #4]
+ 80005d0:	f7ff feac 	bl	800032c <LYJ_3D7S_WriteDigit>
+		LYJ_3D7S_WriteSegment(seg, seg->Buffer[seg->ScanIndex]);
+ 80005d4:	687b      	ldr	r3, [r7, #4]
+ 80005d6:	f893 3047 	ldrb.w	r3, [r3, #71]	@ 0x47
+ 80005da:	b2db      	uxtb	r3, r3
+ 80005dc:	461a      	mov	r2, r3
+ 80005de:	687b      	ldr	r3, [r7, #4]
+ 80005e0:	4413      	add	r3, r2
+ 80005e2:	f893 3044 	ldrb.w	r3, [r3, #68]	@ 0x44
+ 80005e6:	b2db      	uxtb	r3, r3
+ 80005e8:	4619      	mov	r1, r3
+ 80005ea:	6878      	ldr	r0, [r7, #4]
+ 80005ec:	f7ff fed0 	bl	8000390 <LYJ_3D7S_WriteSegment>
+		LYJ_3D7S_WriteDigit(seg, seg->ScanIndex);
+ 80005f0:	687b      	ldr	r3, [r7, #4]
+ 80005f2:	f893 3047 	ldrb.w	r3, [r3, #71]	@ 0x47
+ 80005f6:	b2db      	uxtb	r3, r3
+ 80005f8:	4619      	mov	r1, r3
+ 80005fa:	6878      	ldr	r0, [r7, #4]
+ 80005fc:	f7ff fe96 	bl	800032c <LYJ_3D7S_WriteDigit>
+		seg->ScanIndex = (seg->ScanIndex + 1) % 3;
+ 8000600:	687b      	ldr	r3, [r7, #4]
+ 8000602:	f893 3047 	ldrb.w	r3, [r3, #71]	@ 0x47
+ 8000606:	b2db      	uxtb	r3, r3
+ 8000608:	1c5a      	adds	r2, r3, #1
+ 800060a:	4b08      	ldr	r3, [pc, #32]	@ (800062c <LYJ_3D7S_Scan+0x68>)
+ 800060c:	fb83 3102 	smull	r3, r1, r3, r2
+ 8000610:	17d3      	asrs	r3, r2, #31
+ 8000612:	1ac9      	subs	r1, r1, r3
+ 8000614:	460b      	mov	r3, r1
+ 8000616:	005b      	lsls	r3, r3, #1
+ 8000618:	440b      	add	r3, r1
+ 800061a:	1ad1      	subs	r1, r2, r3
+ 800061c:	b2ca      	uxtb	r2, r1
+ 800061e:	687b      	ldr	r3, [r7, #4]
+ 8000620:	f883 2047 	strb.w	r2, [r3, #71]	@ 0x47
+}
+ 8000624:	bf00      	nop
+ 8000626:	3708      	adds	r7, #8
+ 8000628:	46bd      	mov	sp, r7
+ 800062a:	bd80      	pop	{r7, pc}
+ 800062c:	55555556 	.word	0x55555556
+
+08000630 <LYJ_3D7S_CYCLE>:
+void LYJ_3D7S_CYCLE(
+		LYJ_3D7S_TypeDef *seg,
+		const char *str,
+		uint32_t time
+		)
+{
+ 8000630:	b580      	push	{r7, lr}
+ 8000632:	b088      	sub	sp, #32
+ 8000634:	af00      	add	r7, sp, #0
+ 8000636:	60f8      	str	r0, [r7, #12]
+ 8000638:	60b9      	str	r1, [r7, #8]
+ 800063a:	607a      	str	r2, [r7, #4]
+	static uint32_t lastCycle = 0;
+	static uint32_t i = 0;
+
+	uint32_t len = strlen(str);
+ 800063c:	68b8      	ldr	r0, [r7, #8]
+ 800063e:	f7ff fd85 	bl	800014c <strlen>
+ 8000642:	61b8      	str	r0, [r7, #24]
+	uint32_t currentTick = LYJ_GetTick();
+ 8000644:	f7ff fd98 	bl	8000178 <LYJ_GetTick>
+ 8000648:	6178      	str	r0, [r7, #20]
+
+	if (currentTick - lastCycle >= time)
+ 800064a:	4b1e      	ldr	r3, [pc, #120]	@ (80006c4 <LYJ_3D7S_CYCLE+0x94>)
+ 800064c:	681b      	ldr	r3, [r3, #0]
+ 800064e:	697a      	ldr	r2, [r7, #20]
+ 8000650:	1ad3      	subs	r3, r2, r3
+ 8000652:	687a      	ldr	r2, [r7, #4]
+ 8000654:	429a      	cmp	r2, r3
+ 8000656:	d830      	bhi.n	80006ba <LYJ_3D7S_CYCLE+0x8a>
+	{
+		char tempBuffer[3];
+
+		for (uint8_t j = 0; j < 3; j++)
+ 8000658:	2300      	movs	r3, #0
+ 800065a:	77fb      	strb	r3, [r7, #31]
+ 800065c:	e015      	b.n	800068a <LYJ_3D7S_CYCLE+0x5a>
+		{
+			tempBuffer[j] = str[(i + j) % len];
+ 800065e:	7ffa      	ldrb	r2, [r7, #31]
+ 8000660:	4b19      	ldr	r3, [pc, #100]	@ (80006c8 <LYJ_3D7S_CYCLE+0x98>)
+ 8000662:	681b      	ldr	r3, [r3, #0]
+ 8000664:	4413      	add	r3, r2
+ 8000666:	69ba      	ldr	r2, [r7, #24]
+ 8000668:	fbb3 f2f2 	udiv	r2, r3, r2
+ 800066c:	69b9      	ldr	r1, [r7, #24]
+ 800066e:	fb01 f202 	mul.w	r2, r1, r2
+ 8000672:	1a9b      	subs	r3, r3, r2
+ 8000674:	68ba      	ldr	r2, [r7, #8]
+ 8000676:	441a      	add	r2, r3
+ 8000678:	7ffb      	ldrb	r3, [r7, #31]
+ 800067a:	7812      	ldrb	r2, [r2, #0]
+ 800067c:	3320      	adds	r3, #32
+ 800067e:	443b      	add	r3, r7
+ 8000680:	f803 2c10 	strb.w	r2, [r3, #-16]
+		for (uint8_t j = 0; j < 3; j++)
+ 8000684:	7ffb      	ldrb	r3, [r7, #31]
+ 8000686:	3301      	adds	r3, #1
+ 8000688:	77fb      	strb	r3, [r7, #31]
+ 800068a:	7ffb      	ldrb	r3, [r7, #31]
+ 800068c:	2b02      	cmp	r3, #2
+ 800068e:	d9e6      	bls.n	800065e <LYJ_3D7S_CYCLE+0x2e>
+		}
+
+		LYJ_3D7S_WriteString(seg, tempBuffer);
+ 8000690:	f107 0310 	add.w	r3, r7, #16
+ 8000694:	4619      	mov	r1, r3
+ 8000696:	68f8      	ldr	r0, [r7, #12]
+ 8000698:	f7ff ff40 	bl	800051c <LYJ_3D7S_WriteString>
+
+		i = (i + 1) % len;
+ 800069c:	4b0a      	ldr	r3, [pc, #40]	@ (80006c8 <LYJ_3D7S_CYCLE+0x98>)
+ 800069e:	681b      	ldr	r3, [r3, #0]
+ 80006a0:	3301      	adds	r3, #1
+ 80006a2:	69ba      	ldr	r2, [r7, #24]
+ 80006a4:	fbb3 f2f2 	udiv	r2, r3, r2
+ 80006a8:	69b9      	ldr	r1, [r7, #24]
+ 80006aa:	fb01 f202 	mul.w	r2, r1, r2
+ 80006ae:	1a9b      	subs	r3, r3, r2
+ 80006b0:	4a05      	ldr	r2, [pc, #20]	@ (80006c8 <LYJ_3D7S_CYCLE+0x98>)
+ 80006b2:	6013      	str	r3, [r2, #0]
+		lastCycle = currentTick;
+ 80006b4:	4a03      	ldr	r2, [pc, #12]	@ (80006c4 <LYJ_3D7S_CYCLE+0x94>)
+ 80006b6:	697b      	ldr	r3, [r7, #20]
+ 80006b8:	6013      	str	r3, [r2, #0]
+	}
+}
+ 80006ba:	bf00      	nop
+ 80006bc:	3720      	adds	r7, #32
+ 80006be:	46bd      	mov	sp, r7
+ 80006c0:	bd80      	pop	{r7, pc}
+ 80006c2:	bf00      	nop
+ 80006c4:	200000a4 	.word	0x200000a4
+ 80006c8:	200000a8 	.word	0x200000a8
+
+080006cc <main>:
+
+LYJ_3D7S_TypeDef SegmentDisplay = {0};
+
+int main(void)
+{
+ 80006cc:	b580      	push	{r7, lr}
+ 80006ce:	b08a      	sub	sp, #40	@ 0x28
+ 80006d0:	af00      	add	r7, sp, #0
+	 * 	2	GPIOA
+	 * 	3	GPIOB
+	 * 	4	GPIOC
+	 * 11	TIM1
+	 */
+	RCC->APB2ENR =
+ 80006d2:	4ba2      	ldr	r3, [pc, #648]	@ (800095c <main+0x290>)
+ 80006d4:	f640 021d 	movw	r2, #2077	@ 0x81d
+ 80006d8:	619a      	str	r2, [r3, #24]
+			(1 << 11);
+	/*
+	 * Clock Enable
+	 * 2	TIM4
+	 */
+	RCC->APB1ENR =
+ 80006da:	4ba0      	ldr	r3, [pc, #640]	@ (800095c <main+0x290>)
+ 80006dc:	2204      	movs	r2, #4
+ 80006de:	61da      	str	r2, [r3, #28]
+	 * PA4	GPO_PP + Output_2MHz
+	 * PA5	GPO_PP + Output_2MHz
+	 * PA6	GPO_PP + Output_2MHz
+	 * PA7	GPO_PP + Output_2MHz
+	 */
+	GPIOA->CRL = 0x22222222;
+ 80006e0:	4b9f      	ldr	r3, [pc, #636]	@ (8000960 <main+0x294>)
+ 80006e2:	f04f 3222 	mov.w	r2, #572662306	@ 0x22222222
+ 80006e6:	601a      	str	r2, [r3, #0]
+	 * PB0	GPO_PP + Output_2MHz
+	 * PB1	GPO_PP + Output_2MHz
+	 * PB5	GPO_PP + Output_2MHz
+	 * PB6	GPO_PP + Output_2MHz
+	 */
+	GPIOB->CRL = 0x02200022;
+ 80006e8:	4b9e      	ldr	r3, [pc, #632]	@ (8000964 <main+0x298>)
+ 80006ea:	4a9f      	ldr	r2, [pc, #636]	@ (8000968 <main+0x29c>)
+ 80006ec:	601a      	str	r2, [r3, #0]
+	 * PB10	GPO_PP + Output_2MHz
+	 * PB12 WithPull + Input
+	 * PB13 WithPull + Input
+	 * PB14 WithPull + Input
+	 */
+	GPIOB->CRH = 0x08880200;
+ 80006ee:	4b9d      	ldr	r3, [pc, #628]	@ (8000964 <main+0x298>)
+ 80006f0:	4a9e      	ldr	r2, [pc, #632]	@ (800096c <main+0x2a0>)
+ 80006f2:	605a      	str	r2, [r3, #4]
+	/*
+	 * GPIOC 13
+	 * PC13	GPO_PP + Output_2MHz
+	 */
+	GPIOC->CRH = 0x00200000;
+ 80006f4:	4b9e      	ldr	r3, [pc, #632]	@ (8000970 <main+0x2a4>)
+ 80006f6:	f44f 1200 	mov.w	r2, #2097152	@ 0x200000
+ 80006fa:	605a      	str	r2, [r3, #4]
+	/*
+	 * PULL UP B12,B13,B14
+	 */
+	GPIOB->BSRR = (1 << 12) | (1 << 13) | (1 << 14);
+ 80006fc:	4b99      	ldr	r3, [pc, #612]	@ (8000964 <main+0x298>)
+ 80006fe:	f44f 42e0 	mov.w	r2, #28672	@ 0x7000
+ 8000702:	611a      	str	r2, [r3, #16]
+	 * AFIO 12,13,14
+	 * PB12
+	 * PB13
+	 * PB14
+	 */
+	AFIO->EXTICR[3]	= 0x0111;
+ 8000704:	4b9b      	ldr	r3, [pc, #620]	@ (8000974 <main+0x2a8>)
+ 8000706:	f240 1211 	movw	r2, #273	@ 0x111
+ 800070a:	615a      	str	r2, [r3, #20]
+	 * EXTI 12,13,14
+	 * 12	Falling
+	 * 13	Falling
+	 * 14	Falling
+	 */
+	EXTI->FTSR	= 0x7000;
+ 800070c:	4b9a      	ldr	r3, [pc, #616]	@ (8000978 <main+0x2ac>)
+ 800070e:	f44f 42e0 	mov.w	r2, #28672	@ 0x7000
+ 8000712:	60da      	str	r2, [r3, #12]
+	EXTI->PR	= 0x7000;
+ 8000714:	4b98      	ldr	r3, [pc, #608]	@ (8000978 <main+0x2ac>)
+ 8000716:	f44f 42e0 	mov.w	r2, #28672	@ 0x7000
+ 800071a:	615a      	str	r2, [r3, #20]
+	EXTI->IMR	= 0x7000;
+ 800071c:	4b96      	ldr	r3, [pc, #600]	@ (8000978 <main+0x2ac>)
+ 800071e:	f44f 42e0 	mov.w	r2, #28672	@ 0x7000
+ 8000722:	601a      	str	r2, [r3, #0]
+
+	/*
+	 * NVIC 12,13,14
+	 * 40 EXTI15_10_IRQn
+	 */
+	NVIC->ISER[EXTI15_10_IRQn/32] = 0x01 << EXTI15_10_IRQn%32;
+ 8000724:	4b95      	ldr	r3, [pc, #596]	@ (800097c <main+0x2b0>)
+ 8000726:	f44f 7280 	mov.w	r2, #256	@ 0x100
+ 800072a:	605a      	str	r2, [r3, #4]
+	NVIC->IP[EXTI15_10_IRQn] = 14;
+ 800072c:	4b93      	ldr	r3, [pc, #588]	@ (800097c <main+0x2b0>)
+ 800072e:	220e      	movs	r2, #14
+ 8000730:	f883 2328 	strb.w	r2, [r3, #808]	@ 0x328
+	/*
+	 * TIM 4
+	 * 30 TIM4_IRQn
+	 */
+	NVIC->ISER[TIM4_IRQn/32] = 0x01 << 30;
+ 8000734:	4b91      	ldr	r3, [pc, #580]	@ (800097c <main+0x2b0>)
+ 8000736:	f04f 4280 	mov.w	r2, #1073741824	@ 0x40000000
+ 800073a:	601a      	str	r2, [r3, #0]
+	NVIC->IP[TIM4_IRQn] = 13;
+ 800073c:	4b8f      	ldr	r3, [pc, #572]	@ (800097c <main+0x2b0>)
+ 800073e:	220d      	movs	r2, #13
+ 8000740:	f883 231e 	strb.w	r2, [r3, #798]	@ 0x31e
+	/*
+	 * ========== ========== ========== ========== ==========
+	 *                  TIM4 INITIALIZATION
+	 * ========== ========== ========== ========== ==========
+	 */
+	TIM4->CR1	= 0x00;
+ 8000744:	4b8e      	ldr	r3, [pc, #568]	@ (8000980 <main+0x2b4>)
+ 8000746:	2200      	movs	r2, #0
+ 8000748:	601a      	str	r2, [r3, #0]
+	TIM4->PSC	= 80-1;
+ 800074a:	4b8d      	ldr	r3, [pc, #564]	@ (8000980 <main+0x2b4>)
+ 800074c:	224f      	movs	r2, #79	@ 0x4f
+ 800074e:	629a      	str	r2, [r3, #40]	@ 0x28
+	TIM4->ARR	= 200-1;
+ 8000750:	4b8b      	ldr	r3, [pc, #556]	@ (8000980 <main+0x2b4>)
+ 8000752:	22c7      	movs	r2, #199	@ 0xc7
+ 8000754:	62da      	str	r2, [r3, #44]	@ 0x2c
+	TIM4->EGR	= 0x01;
+ 8000756:	4b8a      	ldr	r3, [pc, #552]	@ (8000980 <main+0x2b4>)
+ 8000758:	2201      	movs	r2, #1
+ 800075a:	615a      	str	r2, [r3, #20]
+	TIM4->SR	= 0x00;
+ 800075c:	4b88      	ldr	r3, [pc, #544]	@ (8000980 <main+0x2b4>)
+ 800075e:	2200      	movs	r2, #0
+ 8000760:	611a      	str	r2, [r3, #16]
+	TIM4->DIER	= 0x01;
+ 8000762:	4b87      	ldr	r3, [pc, #540]	@ (8000980 <main+0x2b4>)
+ 8000764:	2201      	movs	r2, #1
+ 8000766:	60da      	str	r2, [r3, #12]
+
+	TIM4->CR1	= 0x01;
+ 8000768:	4b85      	ldr	r3, [pc, #532]	@ (8000980 <main+0x2b4>)
+ 800076a:	2201      	movs	r2, #1
+ 800076c:	601a      	str	r2, [r3, #0]
+	/*
+	 * ========== ========== ========== ========== ==========
+	 *                 SYSTICK INITIALIZATION
+	 * ========== ========== ========== ========== ==========
+	 */
+	SysTick->LOAD	= 8000000/1000 - 1;
+ 800076e:	4b85      	ldr	r3, [pc, #532]	@ (8000984 <main+0x2b8>)
+ 8000770:	f641 723f 	movw	r2, #7999	@ 0x1f3f
+ 8000774:	605a      	str	r2, [r3, #4]
+	SysTick->VAL	= 0;
+ 8000776:	4b83      	ldr	r3, [pc, #524]	@ (8000984 <main+0x2b8>)
+ 8000778:	2200      	movs	r2, #0
+ 800077a:	609a      	str	r2, [r3, #8]
+	SysTick->CTRL	= 0x07;
+ 800077c:	4b81      	ldr	r3, [pc, #516]	@ (8000984 <main+0x2b8>)
+ 800077e:	2207      	movs	r2, #7
+ 8000780:	601a      	str	r2, [r3, #0]
+	/*
+	 * ========== ========== ==========
+	 *        LED INDICATOR INIT
+	 * ========== ========== ==========
+	 */
+	uint32_t LED_C13_LastToggle = 0;
+ 8000782:	2300      	movs	r3, #0
+ 8000784:	627b      	str	r3, [r7, #36]	@ 0x24
+	uint32_t LED_Green_LastOn = 0;
+ 8000786:	2300      	movs	r3, #0
+ 8000788:	623b      	str	r3, [r7, #32]
+	LYJ_LED_Mode_TypeDef LED_Green_Mode = LYJ_LED_OFF;
+ 800078a:	2300      	movs	r3, #0
+ 800078c:	77fb      	strb	r3, [r7, #31]
+	uint32_t LED_Red_LastOn = 0;
+ 800078e:	2300      	movs	r3, #0
+ 8000790:	61bb      	str	r3, [r7, #24]
+	LYJ_LED_Mode_TypeDef LED_Red_Mode = LYJ_LED_OFF;
+ 8000792:	2300      	movs	r3, #0
+ 8000794:	75fb      	strb	r3, [r7, #23]
+	/*
+	 * ========== ========== ==========
+	 *         GATE SENSOR INIT
+	 * ========== ========== ==========
+	 */
+	LYJ_FC51_Sensor_Init(
+ 8000796:	4a7c      	ldr	r2, [pc, #496]	@ (8000988 <main+0x2bc>)
+ 8000798:	497c      	ldr	r1, [pc, #496]	@ (800098c <main+0x2c0>)
+ 800079a:	487d      	ldr	r0, [pc, #500]	@ (8000990 <main+0x2c4>)
+ 800079c:	f7ff fcf6 	bl	800018c <LYJ_FC51_Sensor_Init>
+	/*
+	 * ========== ========== ==========
+	 *      3 DIGIT 7 SEGMENT INIT
+	 * ========== ========== ==========
+	 */
+	LYJ_3D7S_Init(
+ 80007a0:	487c      	ldr	r0, [pc, #496]	@ (8000994 <main+0x2c8>)
+ 80007a2:	f7ff fd59 	bl	8000258 <LYJ_3D7S_Init>
+		  &SegmentDisplay
+		  );
+	TIM4->CR1 |= 0x01;
+ 80007a6:	4b76      	ldr	r3, [pc, #472]	@ (8000980 <main+0x2b4>)
+ 80007a8:	681b      	ldr	r3, [r3, #0]
+ 80007aa:	4a75      	ldr	r2, [pc, #468]	@ (8000980 <main+0x2b4>)
+ 80007ac:	f043 0301 	orr.w	r3, r3, #1
+ 80007b0:	6013      	str	r3, [r2, #0]
+	/*
+	 * ========== ========== ==========
+	 *      3 DIGIT 7 SEGMENT INIT
+	 * ========== ========== ==========
+	 */
+	const  char *groupName = "G01";
+ 80007b2:	4b79      	ldr	r3, [pc, #484]	@ (8000998 <main+0x2cc>)
+ 80007b4:	613b      	str	r3, [r7, #16]
+	LYJ_3D7S_WriteString(&SegmentDisplay, groupName);
+ 80007b6:	6939      	ldr	r1, [r7, #16]
+ 80007b8:	4876      	ldr	r0, [pc, #472]	@ (8000994 <main+0x2c8>)
+ 80007ba:	f7ff feaf 	bl	800051c <LYJ_3D7S_WriteString>
+
+	uint32_t currentTick = LYJ_GetTick();
+ 80007be:	f7ff fcdb 	bl	8000178 <LYJ_GetTick>
+ 80007c2:	60f8      	str	r0, [r7, #12]
+	while (LYJ_GetTick() - currentTick < 5000) {}
+ 80007c4:	bf00      	nop
+ 80007c6:	f7ff fcd7 	bl	8000178 <LYJ_GetTick>
+ 80007ca:	4602      	mov	r2, r0
+ 80007cc:	68fb      	ldr	r3, [r7, #12]
+ 80007ce:	1ad3      	subs	r3, r2, r3
+ 80007d0:	f241 3287 	movw	r2, #4999	@ 0x1387
+ 80007d4:	4293      	cmp	r3, r2
+ 80007d6:	d9f6      	bls.n	80007c6 <main+0xfa>
+	/*
+	 * ========== ========== ==========
+	 *         CAR PARK DISPLAY
+	 * ========== ========== ==========
+	 */
+	uint16_t carParkAvailableSlot = 80;
+ 80007d8:	2350      	movs	r3, #80	@ 0x50
+ 80007da:	82bb      	strh	r3, [r7, #20]
+	LYJ_3D7S_WriteNumber(&SegmentDisplay, carParkAvailableSlot);
+ 80007dc:	8abb      	ldrh	r3, [r7, #20]
+ 80007de:	4619      	mov	r1, r3
+ 80007e0:	486c      	ldr	r0, [pc, #432]	@ (8000994 <main+0x2c8>)
+ 80007e2:	f7ff fe0f 	bl	8000404 <LYJ_3D7S_WriteNumber>
+
+	  /* ========== ========== ========== ========== ==========
+	   *                 INNER SENSOR CHECKING
+	   * ========== ========== ========== ========== ==========
+	   */
+	  LYJ_FC51_Debouncing(
+ 80007e6:	21c8      	movs	r1, #200	@ 0xc8
+ 80007e8:	4868      	ldr	r0, [pc, #416]	@ (800098c <main+0x2c0>)
+ 80007ea:	f7ff fd03 	bl	80001f4 <LYJ_FC51_Debouncing>
+			  &Sensor_EntryB,
+			  200
+			  );
+	  if(Sensor_EntryA.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_NOT_VALID)
+ 80007ee:	4b68      	ldr	r3, [pc, #416]	@ (8000990 <main+0x2c4>)
+ 80007f0:	79db      	ldrb	r3, [r3, #7]
+ 80007f2:	b2db      	uxtb	r3, r3
+ 80007f4:	2b00      	cmp	r3, #0
+ 80007f6:	d102      	bne.n	80007fe <main+0x132>
+		  Sensor_EntryB.IsTriggeredValid = LYJ_SENSOR_TRIGGERED_NOT_VALID;
+ 80007f8:	4b64      	ldr	r3, [pc, #400]	@ (800098c <main+0x2c0>)
+ 80007fa:	2200      	movs	r2, #0
+ 80007fc:	71da      	strb	r2, [r3, #7]
+
+	  /* ========== ========== ========== ========== ==========
+	   *             OUTER SENSOR TIMEOUT CHECKING
+	   * ========== ========== ========== ========== ==========
+	   */
+	  LYJ_FC51_Debouncing(
+ 80007fe:	21c8      	movs	r1, #200	@ 0xc8
+ 8000800:	4863      	ldr	r0, [pc, #396]	@ (8000990 <main+0x2c4>)
+ 8000802:	f7ff fcf7 	bl	80001f4 <LYJ_FC51_Debouncing>
+			  &Sensor_EntryA,
+			  200
+			  );
+	  if	(
+			  Sensor_EntryA.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_VALID &&
+ 8000806:	4b62      	ldr	r3, [pc, #392]	@ (8000990 <main+0x2c4>)
+ 8000808:	79db      	ldrb	r3, [r3, #7]
+ 800080a:	b2db      	uxtb	r3, r3
+	  if	(
+ 800080c:	2b01      	cmp	r3, #1
+ 800080e:	d111      	bne.n	8000834 <main+0x168>
+			  Sensor_EntryB.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_NOT_VALID &&
+ 8000810:	4b5e      	ldr	r3, [pc, #376]	@ (800098c <main+0x2c0>)
+ 8000812:	79db      	ldrb	r3, [r3, #7]
+ 8000814:	b2db      	uxtb	r3, r3
+			  Sensor_EntryA.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_VALID &&
+ 8000816:	2b00      	cmp	r3, #0
+ 8000818:	d10c      	bne.n	8000834 <main+0x168>
+			  (LYJ_GetTick() - Sensor_EntryA.LastTriggered > 3000)
+ 800081a:	f7ff fcad 	bl	8000178 <LYJ_GetTick>
+ 800081e:	4602      	mov	r2, r0
+ 8000820:	4b5b      	ldr	r3, [pc, #364]	@ (8000990 <main+0x2c4>)
+ 8000822:	689b      	ldr	r3, [r3, #8]
+ 8000824:	1ad3      	subs	r3, r2, r3
+			  Sensor_EntryB.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_NOT_VALID &&
+ 8000826:	f640 32b8 	movw	r2, #3000	@ 0xbb8
+ 800082a:	4293      	cmp	r3, r2
+ 800082c:	d902      	bls.n	8000834 <main+0x168>
+			  )
+	  {
+		  Sensor_EntryA.IsTriggeredValid = LYJ_SENSOR_TRIGGERED_NOT_VALID;
+ 800082e:	4b58      	ldr	r3, [pc, #352]	@ (8000990 <main+0x2c4>)
+ 8000830:	2200      	movs	r2, #0
+ 8000832:	71da      	strb	r2, [r3, #7]
+	  /* ========== ========== ========== ========== ==========
+	   *            ENTRY SENSOR CONDITION CHECKING
+	   * ========== ========== ========== ========== ==========
+	   */
+	  if	(
+			  Sensor_EntryA.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_VALID &&
+ 8000834:	4b56      	ldr	r3, [pc, #344]	@ (8000990 <main+0x2c4>)
+ 8000836:	79db      	ldrb	r3, [r3, #7]
+ 8000838:	b2db      	uxtb	r3, r3
+	  if	(
+ 800083a:	2b01      	cmp	r3, #1
+ 800083c:	d129      	bne.n	8000892 <main+0x1c6>
+			  Sensor_EntryB.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_VALID
+ 800083e:	4b53      	ldr	r3, [pc, #332]	@ (800098c <main+0x2c0>)
+ 8000840:	79db      	ldrb	r3, [r3, #7]
+ 8000842:	b2db      	uxtb	r3, r3
+			  Sensor_EntryA.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_VALID &&
+ 8000844:	2b01      	cmp	r3, #1
+ 8000846:	d124      	bne.n	8000892 <main+0x1c6>
+			  )
+	  {
+		  Sensor_EntryA.IsTriggeredValid = LYJ_SENSOR_TRIGGERED_NOT_VALID;
+ 8000848:	4b51      	ldr	r3, [pc, #324]	@ (8000990 <main+0x2c4>)
+ 800084a:	2200      	movs	r2, #0
+ 800084c:	71da      	strb	r2, [r3, #7]
+		  Sensor_EntryB.IsTriggeredValid = LYJ_SENSOR_TRIGGERED_NOT_VALID;
+ 800084e:	4b4f      	ldr	r3, [pc, #316]	@ (800098c <main+0x2c0>)
+ 8000850:	2200      	movs	r2, #0
+ 8000852:	71da      	strb	r2, [r3, #7]
+		  if(Sensor_EntryA.LastTriggered < Sensor_EntryB.LastTriggered)
+ 8000854:	4b4e      	ldr	r3, [pc, #312]	@ (8000990 <main+0x2c4>)
+ 8000856:	689a      	ldr	r2, [r3, #8]
+ 8000858:	4b4c      	ldr	r3, [pc, #304]	@ (800098c <main+0x2c0>)
+ 800085a:	689b      	ldr	r3, [r3, #8]
+ 800085c:	429a      	cmp	r2, r3
+ 800085e:	d210      	bcs.n	8000882 <main+0x1b6>
+		  {
+			  if(carParkAvailableSlot > 0)
+ 8000860:	8abb      	ldrh	r3, [r7, #20]
+ 8000862:	2b00      	cmp	r3, #0
+ 8000864:	d00d      	beq.n	8000882 <main+0x1b6>
+			  {
+				  carParkAvailableSlot -= 10;
+ 8000866:	8abb      	ldrh	r3, [r7, #20]
+ 8000868:	3b0a      	subs	r3, #10
+ 800086a:	82bb      	strh	r3, [r7, #20]
+				  LED_Green_Mode = LYJ_LED_ON;
+ 800086c:	2301      	movs	r3, #1
+ 800086e:	77fb      	strb	r3, [r7, #31]
+				  GPIOB->BSRR |= 0x01 << 5;
+ 8000870:	4b3c      	ldr	r3, [pc, #240]	@ (8000964 <main+0x298>)
+ 8000872:	691b      	ldr	r3, [r3, #16]
+ 8000874:	4a3b      	ldr	r2, [pc, #236]	@ (8000964 <main+0x298>)
+ 8000876:	f043 0320 	orr.w	r3, r3, #32
+ 800087a:	6113      	str	r3, [r2, #16]
+				  LED_Green_LastOn = LYJ_GetTick();
+ 800087c:	f7ff fc7c 	bl	8000178 <LYJ_GetTick>
+ 8000880:	6238      	str	r0, [r7, #32]
+			  }
+		  }
+		  if(carParkAvailableSlot > 0)
+ 8000882:	8abb      	ldrh	r3, [r7, #20]
+ 8000884:	2b00      	cmp	r3, #0
+ 8000886:	d004      	beq.n	8000892 <main+0x1c6>
+			  LYJ_3D7S_WriteNumber(
+ 8000888:	8abb      	ldrh	r3, [r7, #20]
+ 800088a:	4619      	mov	r1, r3
+ 800088c:	4841      	ldr	r0, [pc, #260]	@ (8000994 <main+0x2c8>)
+ 800088e:	f7ff fdb9 	bl	8000404 <LYJ_3D7S_WriteNumber>
+
+	  /* ========== ========== ========== ========== ==========
+	   *             EXIT SENSOR CONDITION CHECKING
+	   * ========== ========== ========== ========== ==========
+	   */
+	  LYJ_FC51_Debouncing(
+ 8000892:	f44f 71fa 	mov.w	r1, #500	@ 0x1f4
+ 8000896:	483c      	ldr	r0, [pc, #240]	@ (8000988 <main+0x2bc>)
+ 8000898:	f7ff fcac 	bl	80001f4 <LYJ_FC51_Debouncing>
+			  &Sensor_Exit,
+			  500
+			  );
+
+	  if(Sensor_Exit.IsTriggeredValid == LYJ_SENSOR_TRIGGERED_VALID)
+ 800089c:	4b3a      	ldr	r3, [pc, #232]	@ (8000988 <main+0x2bc>)
+ 800089e:	79db      	ldrb	r3, [r3, #7]
+ 80008a0:	b2db      	uxtb	r3, r3
+ 80008a2:	2b01      	cmp	r3, #1
+ 80008a4:	d118      	bne.n	80008d8 <main+0x20c>
+	  {
+		  Sensor_Exit.IsTriggeredValid = LYJ_SENSOR_TRIGGERED_NOT_VALID;
+ 80008a6:	4b38      	ldr	r3, [pc, #224]	@ (8000988 <main+0x2bc>)
+ 80008a8:	2200      	movs	r2, #0
+ 80008aa:	71da      	strb	r2, [r3, #7]
+		  if(carParkAvailableSlot < 200)
+ 80008ac:	8abb      	ldrh	r3, [r7, #20]
+ 80008ae:	2bc7      	cmp	r3, #199	@ 0xc7
+ 80008b0:	d80d      	bhi.n	80008ce <main+0x202>
+		  {
+			  carParkAvailableSlot += 10;
+ 80008b2:	8abb      	ldrh	r3, [r7, #20]
+ 80008b4:	330a      	adds	r3, #10
+ 80008b6:	82bb      	strh	r3, [r7, #20]
+			  LED_Red_Mode = LYJ_LED_ON;
+ 80008b8:	2301      	movs	r3, #1
+ 80008ba:	75fb      	strb	r3, [r7, #23]
+			  GPIOB->BSRR |= 0x01 << 6;
+ 80008bc:	4b29      	ldr	r3, [pc, #164]	@ (8000964 <main+0x298>)
+ 80008be:	691b      	ldr	r3, [r3, #16]
+ 80008c0:	4a28      	ldr	r2, [pc, #160]	@ (8000964 <main+0x298>)
+ 80008c2:	f043 0340 	orr.w	r3, r3, #64	@ 0x40
+ 80008c6:	6113      	str	r3, [r2, #16]
+			  LED_Red_LastOn = LYJ_GetTick();
+ 80008c8:	f7ff fc56 	bl	8000178 <LYJ_GetTick>
+ 80008cc:	61b8      	str	r0, [r7, #24]
+		  }
+		  LYJ_3D7S_WriteNumber(
+ 80008ce:	8abb      	ldrh	r3, [r7, #20]
+ 80008d0:	4619      	mov	r1, r3
+ 80008d2:	4830      	ldr	r0, [pc, #192]	@ (8000994 <main+0x2c8>)
+ 80008d4:	f7ff fd96 	bl	8000404 <LYJ_3D7S_WriteNumber>
+
+	  /* ========== ========== ========== ========== ==========
+	   *              ENTRY AND EXIT LED CHECKING
+	   * ========== ========== ========== ========== ==========
+	   */
+		if (
+ 80008d8:	7ffb      	ldrb	r3, [r7, #31]
+ 80008da:	2b01      	cmp	r3, #1
+ 80008dc:	d10c      	bne.n	80008f8 <main+0x22c>
+				LED_Green_Mode == LYJ_LED_ON &&
+				LYJ_GetTick() - LED_Green_LastOn >= 1000
+ 80008de:	f7ff fc4b 	bl	8000178 <LYJ_GetTick>
+ 80008e2:	4602      	mov	r2, r0
+ 80008e4:	6a3b      	ldr	r3, [r7, #32]
+ 80008e6:	1ad3      	subs	r3, r2, r3
+				LED_Green_Mode == LYJ_LED_ON &&
+ 80008e8:	f5b3 7f7a 	cmp.w	r3, #1000	@ 0x3e8
+ 80008ec:	d304      	bcc.n	80008f8 <main+0x22c>
+			)
+		{
+			LED_Green_Mode = LYJ_LED_OFF;
+ 80008ee:	2300      	movs	r3, #0
+ 80008f0:	77fb      	strb	r3, [r7, #31]
+			GPIOB->BRR = 0x01 << 5;
+ 80008f2:	4b1c      	ldr	r3, [pc, #112]	@ (8000964 <main+0x298>)
+ 80008f4:	2220      	movs	r2, #32
+ 80008f6:	615a      	str	r2, [r3, #20]
+		}
+		if (
+ 80008f8:	7dfb      	ldrb	r3, [r7, #23]
+ 80008fa:	2b01      	cmp	r3, #1
+ 80008fc:	d10c      	bne.n	8000918 <main+0x24c>
+				LED_Red_Mode == LYJ_LED_ON &&
+				LYJ_GetTick() - LED_Red_LastOn >= 1000
+ 80008fe:	f7ff fc3b 	bl	8000178 <LYJ_GetTick>
+ 8000902:	4602      	mov	r2, r0
+ 8000904:	69bb      	ldr	r3, [r7, #24]
+ 8000906:	1ad3      	subs	r3, r2, r3
+				LED_Red_Mode == LYJ_LED_ON &&
+ 8000908:	f5b3 7f7a 	cmp.w	r3, #1000	@ 0x3e8
+ 800090c:	d304      	bcc.n	8000918 <main+0x24c>
+			)
+		{
+			LED_Red_Mode = LYJ_LED_OFF;
+ 800090e:	2300      	movs	r3, #0
+ 8000910:	75fb      	strb	r3, [r7, #23]
+			GPIOB->BRR = 0x01 << 6;
+ 8000912:	4b14      	ldr	r3, [pc, #80]	@ (8000964 <main+0x298>)
+ 8000914:	2240      	movs	r2, #64	@ 0x40
+ 8000916:	615a      	str	r2, [r3, #20]
+
+	  /* ========== ========== ========== ========== ==========
+	   *              ENTRY AND EXIT LED CHECKING
+	   * ========== ========== ========== ========== ==========
+	   */
+	  if(carParkAvailableSlot <= 0)
+ 8000918:	8abb      	ldrh	r3, [r7, #20]
+ 800091a:	2b00      	cmp	r3, #0
+ 800091c:	d107      	bne.n	800092e <main+0x262>
+	  {
+		  char *fullMessage = "FULL  ";
+ 800091e:	4b1f      	ldr	r3, [pc, #124]	@ (800099c <main+0x2d0>)
+ 8000920:	60bb      	str	r3, [r7, #8]
+		  LYJ_3D7S_CYCLE(
+ 8000922:	f44f 72fa 	mov.w	r2, #500	@ 0x1f4
+ 8000926:	68b9      	ldr	r1, [r7, #8]
+ 8000928:	481a      	ldr	r0, [pc, #104]	@ (8000994 <main+0x2c8>)
+ 800092a:	f7ff fe81 	bl	8000630 <LYJ_3D7S_CYCLE>
+				  500
+				  );
+	  }
+
+
+		if (LYJ_GetTick() - LED_C13_LastToggle >= 500)
+ 800092e:	f7ff fc23 	bl	8000178 <LYJ_GetTick>
+ 8000932:	4602      	mov	r2, r0
+ 8000934:	6a7b      	ldr	r3, [r7, #36]	@ 0x24
+ 8000936:	1ad3      	subs	r3, r2, r3
+ 8000938:	f5b3 7ffa 	cmp.w	r3, #500	@ 0x1f4
+ 800093c:	f4ff af53 	bcc.w	80007e6 <main+0x11a>
+		{
+			uint32_t odr13	= GPIOC->ODR >> 13;
+ 8000940:	4b0b      	ldr	r3, [pc, #44]	@ (8000970 <main+0x2a4>)
+ 8000942:	68db      	ldr	r3, [r3, #12]
+ 8000944:	0b5b      	lsrs	r3, r3, #13
+ 8000946:	607b      	str	r3, [r7, #4]
+			if ( (odr13 & 0x01) == 1)
+ 8000948:	687b      	ldr	r3, [r7, #4]
+ 800094a:	f003 0301 	and.w	r3, r3, #1
+ 800094e:	2b00      	cmp	r3, #0
+ 8000950:	d026      	beq.n	80009a0 <main+0x2d4>
+				GPIOC->BRR = 0x01 << 13;
+ 8000952:	4b07      	ldr	r3, [pc, #28]	@ (8000970 <main+0x2a4>)
+ 8000954:	f44f 5200 	mov.w	r2, #8192	@ 0x2000
+ 8000958:	615a      	str	r2, [r3, #20]
+ 800095a:	e025      	b.n	80009a8 <main+0x2dc>
+ 800095c:	40021000 	.word	0x40021000
+ 8000960:	40010800 	.word	0x40010800
+ 8000964:	40010c00 	.word	0x40010c00
+ 8000968:	02200022 	.word	0x02200022
+ 800096c:	08880200 	.word	0x08880200
+ 8000970:	40011000 	.word	0x40011000
+ 8000974:	40010000 	.word	0x40010000
+ 8000978:	40010400 	.word	0x40010400
+ 800097c:	e000e100 	.word	0xe000e100
+ 8000980:	40000800 	.word	0x40000800
+ 8000984:	e000e010 	.word	0xe000e010
+ 8000988:	2000004c 	.word	0x2000004c
+ 800098c:	2000003c 	.word	0x2000003c
+ 8000990:	2000002c 	.word	0x2000002c
+ 8000994:	2000005c 	.word	0x2000005c
+ 8000998:	08000b70 	.word	0x08000b70
+ 800099c:	08000b74 	.word	0x08000b74
+			else
+				GPIOC->BSRR = 0x01 << 13;
+ 80009a0:	4b03      	ldr	r3, [pc, #12]	@ (80009b0 <main+0x2e4>)
+ 80009a2:	f44f 5200 	mov.w	r2, #8192	@ 0x2000
+ 80009a6:	611a      	str	r2, [r3, #16]
+			LED_C13_LastToggle = LYJ_GetTick();
+ 80009a8:	f7ff fbe6 	bl	8000178 <LYJ_GetTick>
+ 80009ac:	6278      	str	r0, [r7, #36]	@ 0x24
+	  LYJ_FC51_Debouncing(
+ 80009ae:	e71a      	b.n	80007e6 <main+0x11a>
+ 80009b0:	40011000 	.word	0x40011000
+
+080009b4 <TIM4_IRQHandler>:
+
+	return 0;
+}
+
+void TIM4_IRQHandler(void)
+{
+ 80009b4:	b580      	push	{r7, lr}
+ 80009b6:	b082      	sub	sp, #8
+ 80009b8:	af00      	add	r7, sp, #0
+	uint32_t sr		= TIM4->SR;
+ 80009ba:	4b09      	ldr	r3, [pc, #36]	@ (80009e0 <TIM4_IRQHandler+0x2c>)
+ 80009bc:	691b      	ldr	r3, [r3, #16]
+ 80009be:	607b      	str	r3, [r7, #4]
+	if( (sr & 0x01))
+ 80009c0:	687b      	ldr	r3, [r7, #4]
+ 80009c2:	f003 0301 	and.w	r3, r3, #1
+ 80009c6:	2b00      	cmp	r3, #0
+ 80009c8:	d006      	beq.n	80009d8 <TIM4_IRQHandler+0x24>
+	{
+		TIM4->SR = ~0x01;
+ 80009ca:	4b05      	ldr	r3, [pc, #20]	@ (80009e0 <TIM4_IRQHandler+0x2c>)
+ 80009cc:	f06f 0201 	mvn.w	r2, #1
+ 80009d0:	611a      	str	r2, [r3, #16]
+		LYJ_3D7S_Scan(&SegmentDisplay);
+ 80009d2:	4804      	ldr	r0, [pc, #16]	@ (80009e4 <TIM4_IRQHandler+0x30>)
+ 80009d4:	f7ff fdf6 	bl	80005c4 <LYJ_3D7S_Scan>
+	}
+}
+ 80009d8:	bf00      	nop
+ 80009da:	3708      	adds	r7, #8
+ 80009dc:	46bd      	mov	sp, r7
+ 80009de:	bd80      	pop	{r7, pc}
+ 80009e0:	40000800 	.word	0x40000800
+ 80009e4:	2000005c 	.word	0x2000005c
+
+080009e8 <EXTI15_10_IRQHandler>:
+
+void EXTI15_10_IRQHandler(void)
+{
+ 80009e8:	b580      	push	{r7, lr}
+ 80009ea:	af00      	add	r7, sp, #0
+	if(EXTI->PR & 0x01 << 12)
+ 80009ec:	4b1b      	ldr	r3, [pc, #108]	@ (8000a5c <EXTI15_10_IRQHandler+0x74>)
+ 80009ee:	695b      	ldr	r3, [r3, #20]
+ 80009f0:	f403 5380 	and.w	r3, r3, #4096	@ 0x1000
+ 80009f4:	2b00      	cmp	r3, #0
+ 80009f6:	d00b      	beq.n	8000a10 <EXTI15_10_IRQHandler+0x28>
+	{
+		EXTI->PR = 0x01 << 12;
+ 80009f8:	4b18      	ldr	r3, [pc, #96]	@ (8000a5c <EXTI15_10_IRQHandler+0x74>)
+ 80009fa:	f44f 5280 	mov.w	r2, #4096	@ 0x1000
+ 80009fe:	615a      	str	r2, [r3, #20]
+		Sensor_EntryA.IsTriggered	= LYJ_SENSOR_TRIGGERED;
+ 8000a00:	4b17      	ldr	r3, [pc, #92]	@ (8000a60 <EXTI15_10_IRQHandler+0x78>)
+ 8000a02:	2201      	movs	r2, #1
+ 8000a04:	719a      	strb	r2, [r3, #6]
+		Sensor_EntryA.LastTriggered	= LYJ_GetTick();
+ 8000a06:	f7ff fbb7 	bl	8000178 <LYJ_GetTick>
+ 8000a0a:	4603      	mov	r3, r0
+ 8000a0c:	4a14      	ldr	r2, [pc, #80]	@ (8000a60 <EXTI15_10_IRQHandler+0x78>)
+ 8000a0e:	6093      	str	r3, [r2, #8]
+	}
+	if(EXTI->PR & 0x01 << 13)
+ 8000a10:	4b12      	ldr	r3, [pc, #72]	@ (8000a5c <EXTI15_10_IRQHandler+0x74>)
+ 8000a12:	695b      	ldr	r3, [r3, #20]
+ 8000a14:	f403 5300 	and.w	r3, r3, #8192	@ 0x2000
+ 8000a18:	2b00      	cmp	r3, #0
+ 8000a1a:	d00b      	beq.n	8000a34 <EXTI15_10_IRQHandler+0x4c>
+	{
+		EXTI->PR = 0x01 << 13;
+ 8000a1c:	4b0f      	ldr	r3, [pc, #60]	@ (8000a5c <EXTI15_10_IRQHandler+0x74>)
+ 8000a1e:	f44f 5200 	mov.w	r2, #8192	@ 0x2000
+ 8000a22:	615a      	str	r2, [r3, #20]
+		Sensor_EntryB.IsTriggered	= LYJ_SENSOR_TRIGGERED;
+ 8000a24:	4b0f      	ldr	r3, [pc, #60]	@ (8000a64 <EXTI15_10_IRQHandler+0x7c>)
+ 8000a26:	2201      	movs	r2, #1
+ 8000a28:	719a      	strb	r2, [r3, #6]
+		Sensor_EntryB.LastTriggered	= LYJ_GetTick();
+ 8000a2a:	f7ff fba5 	bl	8000178 <LYJ_GetTick>
+ 8000a2e:	4603      	mov	r3, r0
+ 8000a30:	4a0c      	ldr	r2, [pc, #48]	@ (8000a64 <EXTI15_10_IRQHandler+0x7c>)
+ 8000a32:	6093      	str	r3, [r2, #8]
+	}
+	if(EXTI->PR & 0x01 << 14)
+ 8000a34:	4b09      	ldr	r3, [pc, #36]	@ (8000a5c <EXTI15_10_IRQHandler+0x74>)
+ 8000a36:	695b      	ldr	r3, [r3, #20]
+ 8000a38:	f403 4380 	and.w	r3, r3, #16384	@ 0x4000
+ 8000a3c:	2b00      	cmp	r3, #0
+ 8000a3e:	d00b      	beq.n	8000a58 <EXTI15_10_IRQHandler+0x70>
+	{
+		EXTI->PR = 0x01 << 14;
+ 8000a40:	4b06      	ldr	r3, [pc, #24]	@ (8000a5c <EXTI15_10_IRQHandler+0x74>)
+ 8000a42:	f44f 4280 	mov.w	r2, #16384	@ 0x4000
+ 8000a46:	615a      	str	r2, [r3, #20]
+		Sensor_Exit.IsTriggered		= LYJ_SENSOR_TRIGGERED;
+ 8000a48:	4b07      	ldr	r3, [pc, #28]	@ (8000a68 <EXTI15_10_IRQHandler+0x80>)
+ 8000a4a:	2201      	movs	r2, #1
+ 8000a4c:	719a      	strb	r2, [r3, #6]
+		Sensor_Exit.LastTriggered	= LYJ_GetTick();
+ 8000a4e:	f7ff fb93 	bl	8000178 <LYJ_GetTick>
+ 8000a52:	4603      	mov	r3, r0
+ 8000a54:	4a04      	ldr	r2, [pc, #16]	@ (8000a68 <EXTI15_10_IRQHandler+0x80>)
+ 8000a56:	6093      	str	r3, [r2, #8]
+	}
+}
+ 8000a58:	bf00      	nop
+ 8000a5a:	bd80      	pop	{r7, pc}
+ 8000a5c:	40010400 	.word	0x40010400
+ 8000a60:	2000002c 	.word	0x2000002c
+ 8000a64:	2000003c 	.word	0x2000003c
+ 8000a68:	2000004c 	.word	0x2000004c
+
+08000a6c <NMI_Handler>:
+/******************************************************************************/
+/**
+  * @brief This function handles Non maskable interrupt.
+  */
+void NMI_Handler(void)
+{
+ 8000a6c:	b480      	push	{r7}
+ 8000a6e:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN NonMaskableInt_IRQn 0 */
+
+  /* USER CODE END NonMaskableInt_IRQn 0 */
+  /* USER CODE BEGIN NonMaskableInt_IRQn 1 */
+   while (1)
+ 8000a70:	bf00      	nop
+ 8000a72:	e7fd      	b.n	8000a70 <NMI_Handler+0x4>
+
+08000a74 <HardFault_Handler>:
+
+/**
+  * @brief This function handles Hard fault interrupt.
+  */
+void HardFault_Handler(void)
+{
+ 8000a74:	b480      	push	{r7}
+ 8000a76:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN HardFault_IRQn 0 */
+
+  /* USER CODE END HardFault_IRQn 0 */
+  while (1)
+ 8000a78:	bf00      	nop
+ 8000a7a:	e7fd      	b.n	8000a78 <HardFault_Handler+0x4>
+
+08000a7c <MemManage_Handler>:
+
+/**
+  * @brief This function handles Memory management fault.
+  */
+void MemManage_Handler(void)
+{
+ 8000a7c:	b480      	push	{r7}
+ 8000a7e:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN MemoryManagement_IRQn 0 */
+
+  /* USER CODE END MemoryManagement_IRQn 0 */
+  while (1)
+ 8000a80:	bf00      	nop
+ 8000a82:	e7fd      	b.n	8000a80 <MemManage_Handler+0x4>
+
+08000a84 <BusFault_Handler>:
+
+/**
+  * @brief This function handles Prefetch fault, memory access fault.
+  */
+void BusFault_Handler(void)
+{
+ 8000a84:	b480      	push	{r7}
+ 8000a86:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN BusFault_IRQn 0 */
+
+  /* USER CODE END BusFault_IRQn 0 */
+  while (1)
+ 8000a88:	bf00      	nop
+ 8000a8a:	e7fd      	b.n	8000a88 <BusFault_Handler+0x4>
+
+08000a8c <UsageFault_Handler>:
+
+/**
+  * @brief This function handles Undefined instruction or illegal state.
+  */
+void UsageFault_Handler(void)
+{
+ 8000a8c:	b480      	push	{r7}
+ 8000a8e:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN UsageFault_IRQn 0 */
+
+  /* USER CODE END UsageFault_IRQn 0 */
+  while (1)
+ 8000a90:	bf00      	nop
+ 8000a92:	e7fd      	b.n	8000a90 <UsageFault_Handler+0x4>
+
+08000a94 <SVC_Handler>:
+
+/**
+  * @brief This function handles System service call via SWI instruction.
+  */
+void SVC_Handler(void)
+{
+ 8000a94:	b480      	push	{r7}
+ 8000a96:	af00      	add	r7, sp, #0
+
+  /* USER CODE END SVCall_IRQn 0 */
+  /* USER CODE BEGIN SVCall_IRQn 1 */
+
+  /* USER CODE END SVCall_IRQn 1 */
+}
+ 8000a98:	bf00      	nop
+ 8000a9a:	46bd      	mov	sp, r7
+ 8000a9c:	bc80      	pop	{r7}
+ 8000a9e:	4770      	bx	lr
+
+08000aa0 <DebugMon_Handler>:
+
+/**
+  * @brief This function handles Debug monitor.
+  */
+void DebugMon_Handler(void)
+{
+ 8000aa0:	b480      	push	{r7}
+ 8000aa2:	af00      	add	r7, sp, #0
+
+  /* USER CODE END DebugMonitor_IRQn 0 */
+  /* USER CODE BEGIN DebugMonitor_IRQn 1 */
+
+  /* USER CODE END DebugMonitor_IRQn 1 */
+}
+ 8000aa4:	bf00      	nop
+ 8000aa6:	46bd      	mov	sp, r7
+ 8000aa8:	bc80      	pop	{r7}
+ 8000aaa:	4770      	bx	lr
+
+08000aac <PendSV_Handler>:
+
+/**
+  * @brief This function handles Pendable request for system service.
+  */
+void PendSV_Handler(void)
+{
+ 8000aac:	b480      	push	{r7}
+ 8000aae:	af00      	add	r7, sp, #0
+
+  /* USER CODE END PendSV_IRQn 0 */
+  /* USER CODE BEGIN PendSV_IRQn 1 */
+
+  /* USER CODE END PendSV_IRQn 1 */
+}
+ 8000ab0:	bf00      	nop
+ 8000ab2:	46bd      	mov	sp, r7
+ 8000ab4:	bc80      	pop	{r7}
+ 8000ab6:	4770      	bx	lr
+
+08000ab8 <SystemInit>:
+  * @note   This function should be used only after reset.
+  * @param  None
+  * @retval None
+  */
+void SystemInit (void)
+{
+ 8000ab8:	b480      	push	{r7}
+ 8000aba:	af00      	add	r7, sp, #0
+
+  /* Configure the Vector Table location -------------------------------------*/
+#if defined(USER_VECT_TAB_ADDRESS)
+  SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal SRAM. */
+#endif /* USER_VECT_TAB_ADDRESS */
+}
+ 8000abc:	bf00      	nop
+ 8000abe:	46bd      	mov	sp, r7
+ 8000ac0:	bc80      	pop	{r7}
+ 8000ac2:	4770      	bx	lr
+
+08000ac4 <Reset_Handler>:
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+
+/* Call the clock system initialization function.*/
+    bl  SystemInit
+ 8000ac4:	f7ff fff8 	bl	8000ab8 <SystemInit>
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 8000ac8:	480b      	ldr	r0, [pc, #44]	@ (8000af8 <LoopFillZerobss+0xe>)
+  ldr r1, =_edata
+ 8000aca:	490c      	ldr	r1, [pc, #48]	@ (8000afc <LoopFillZerobss+0x12>)
+  ldr r2, =_sidata
+ 8000acc:	4a0c      	ldr	r2, [pc, #48]	@ (8000b00 <LoopFillZerobss+0x16>)
+  movs r3, #0
+ 8000ace:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 8000ad0:	e002      	b.n	8000ad8 <LoopCopyDataInit>
+
+08000ad2 <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 8000ad2:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 8000ad4:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 8000ad6:	3304      	adds	r3, #4
+
+08000ad8 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 8000ad8:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 8000ada:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 8000adc:	d3f9      	bcc.n	8000ad2 <CopyDataInit>
+  
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 8000ade:	4a09      	ldr	r2, [pc, #36]	@ (8000b04 <LoopFillZerobss+0x1a>)
+  ldr r4, =_ebss
+ 8000ae0:	4c09      	ldr	r4, [pc, #36]	@ (8000b08 <LoopFillZerobss+0x1e>)
+  movs r3, #0
+ 8000ae2:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 8000ae4:	e001      	b.n	8000aea <LoopFillZerobss>
+
+08000ae6 <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 8000ae6:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 8000ae8:	3204      	adds	r2, #4
+
+08000aea <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 8000aea:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 8000aec:	d3fb      	bcc.n	8000ae6 <FillZerobss>
+
+/* Call static constructors */
+    bl __libc_init_array
+ 8000aee:	f000 f80f 	bl	8000b10 <__libc_init_array>
+/* Call the application's entry point.*/
+  bl main
+ 8000af2:	f7ff fdeb 	bl	80006cc <main>
+  bx lr
+ 8000af6:	4770      	bx	lr
+  ldr r0, =_sdata
+ 8000af8:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 8000afc:	2000000c 	.word	0x2000000c
+  ldr r2, =_sidata
+ 8000b00:	08000ba8 	.word	0x08000ba8
+  ldr r2, =_sbss
+ 8000b04:	2000000c 	.word	0x2000000c
+  ldr r4, =_ebss
+ 8000b08:	200000ac 	.word	0x200000ac
+
+08000b0c <ADC1_2_IRQHandler>:
+ * @retval : None
+*/
+    .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 8000b0c:	e7fe      	b.n	8000b0c <ADC1_2_IRQHandler>
+	...
+
+08000b10 <__libc_init_array>:
+ 8000b10:	b570      	push	{r4, r5, r6, lr}
+ 8000b12:	2600      	movs	r6, #0
+ 8000b14:	4d0c      	ldr	r5, [pc, #48]	@ (8000b48 <__libc_init_array+0x38>)
+ 8000b16:	4c0d      	ldr	r4, [pc, #52]	@ (8000b4c <__libc_init_array+0x3c>)
+ 8000b18:	1b64      	subs	r4, r4, r5
+ 8000b1a:	10a4      	asrs	r4, r4, #2
+ 8000b1c:	42a6      	cmp	r6, r4
+ 8000b1e:	d109      	bne.n	8000b34 <__libc_init_array+0x24>
+ 8000b20:	f000 f81a 	bl	8000b58 <_init>
+ 8000b24:	2600      	movs	r6, #0
+ 8000b26:	4d0a      	ldr	r5, [pc, #40]	@ (8000b50 <__libc_init_array+0x40>)
+ 8000b28:	4c0a      	ldr	r4, [pc, #40]	@ (8000b54 <__libc_init_array+0x44>)
+ 8000b2a:	1b64      	subs	r4, r4, r5
+ 8000b2c:	10a4      	asrs	r4, r4, #2
+ 8000b2e:	42a6      	cmp	r6, r4
+ 8000b30:	d105      	bne.n	8000b3e <__libc_init_array+0x2e>
+ 8000b32:	bd70      	pop	{r4, r5, r6, pc}
+ 8000b34:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000b38:	4798      	blx	r3
+ 8000b3a:	3601      	adds	r6, #1
+ 8000b3c:	e7ee      	b.n	8000b1c <__libc_init_array+0xc>
+ 8000b3e:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000b42:	4798      	blx	r3
+ 8000b44:	3601      	adds	r6, #1
+ 8000b46:	e7f2      	b.n	8000b2e <__libc_init_array+0x1e>
+ 8000b48:	08000ba0 	.word	0x08000ba0
+ 8000b4c:	08000ba0 	.word	0x08000ba0
+ 8000b50:	08000ba0 	.word	0x08000ba0
+ 8000b54:	08000ba4 	.word	0x08000ba4
+
+08000b58 <_init>:
+ 8000b58:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000b5a:	bf00      	nop
+ 8000b5c:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000b5e:	bc08      	pop	{r3}
+ 8000b60:	469e      	mov	lr, r3
+ 8000b62:	4770      	bx	lr
+
+08000b64 <_fini>:
+ 8000b64:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000b66:	bf00      	nop
+ 8000b68:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000b6a:	bc08      	pop	{r3}
+ 8000b6c:	469e      	mov	lr, r3
+ 8000b6e:	4770      	bx	lr

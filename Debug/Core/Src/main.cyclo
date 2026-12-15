@@ -1,0 +1,15 @@
+../Core/Src/main.c:5:6:SysTick_Handler	1
+../Core/Src/main.c:6:10:LYJ_GetTick	1
+../Core/Src/main.c:44:6:LYJ_FC51_Sensor_Init	1
+../Core/Src/main.c:66:6:LYJ_FC51_Debouncing	4
+../Core/Src/main.c:151:6:LYJ_3D7S_Init	1
+../Core/Src/main.c:202:6:LYJ_3D7S_WriteDigit	3
+../Core/Src/main.c:216:6:LYJ_3D7S_WriteSegment	3
+../Core/Src/main.c:230:6:LYJ_3D7S_WriteNumber	5
+../Core/Src/main.c:254:16:LYJ_3D7S_CharToCode	7
+../Core/Src/main.c:264:6:LYJ_3D7S_WriteString	7
+../Core/Src/main.c:285:6:LYJ_3D7S_Scan	1
+../Core/Src/main.c:295:6:LYJ_3D7S_CYCLE	3
+../Core/Src/main.c:325:5:main	20
+../Core/Src/main.c:671:6:TIM4_IRQHandler	2
+../Core/Src/main.c:681:6:EXTI15_10_IRQHandler	4
