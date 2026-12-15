@@ -573,7 +573,7 @@ int main(void)
 			  {
 				  carParkAvailableSlot -= 10;
 				  LED_Green_Mode = LYJ_LED_ON;
-				  GPIOB->BSRR |= 0x01 << 5;
+				  GPIOB->BSRR = 0x01 << 5;
 				  LED_Green_LastOn = LYJ_GetTick();
 			  }
 		  }
@@ -600,7 +600,7 @@ int main(void)
 		  {
 			  carParkAvailableSlot += 10;
 			  LED_Red_Mode = LYJ_LED_ON;
-			  GPIOB->BSRR |= 0x01 << 6;
+			  GPIOB->BSRR = 0x01 << 6;
 			  LED_Red_LastOn = LYJ_GetTick();
 		  }
 		  LYJ_3D7S_WriteNumber(
