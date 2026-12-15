@@ -221,9 +221,9 @@ void LYJ_3D7S_WriteSegment(
 	for (uint8_t i = 0; i < 8; i++)
 	{
 		if ( (segmentCode >> i) & 0x01 )
-			seg->SegmentPin_GPIOx[i]->BSRR = seg->SegmentPin_GPIO_PIN_x[i]; // 置高（点亮该段）
+			seg->SegmentPin_GPIOx[i]->BSRR = seg->SegmentPin_GPIO_PIN_x[i];
 		else
-			seg->SegmentPin_GPIOx[i]->BRR  = seg->SegmentPin_GPIO_PIN_x[i]; // 拉低（熄灭该段）
+			seg->SegmentPin_GPIOx[i]->BRR  = seg->SegmentPin_GPIO_PIN_x[i];
 	}
 }
 
