@@ -1,4 +1,4 @@
-#include "stm32f1xx_hal.h"
+#include "stm32f1xx.h"
 #include "string.h"
 
 volatile uint32_t ms;
